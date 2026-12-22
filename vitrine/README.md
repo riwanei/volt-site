@@ -1,6 +1,8 @@
-# VOLT · Studio web à Lyon
+# VOLT · Studio web indépendant
 
-Site vitrine du studio VOLT. Le visiteur peut explorer neuf maquettes, suivre les étapes d’une création et comparer les trois offres.
+Site vitrine du studio VOLT. Le visiteur peut explorer dix maquettes, suivre les étapes d’une création et comparer les trois offres.
+
+[Tester Autonome dans la galerie VOLT](https://volt-studio-fr.vercel.app/?maquette=autonome#projets)
 
 ## À essayer
 

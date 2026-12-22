@@ -60,3 +60,7 @@
   .viewer-nav h2{font-size:18px}
   .viewer-nav small{font-size:13px}
 }
+
+.conduite-sample .visual{background:#112347;align-items:end;container-type:inline-size}
+.conduite-sample .visual:before{background:linear-gradient(180deg,#07183b15 38%,#07183bde)}
+.work.conduite-sample .visual strong{font:700 15cqw/1 DM,sans-serif;letter-spacing:-.07em;margin:0 0 8%;color:#e1ff9d}
