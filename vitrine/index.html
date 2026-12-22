@@ -2,6 +2,12 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <script>
+    // Conserver les filtres et la section ouverte pour les anciens liens.
+    if (location.hostname === 'volt-studio-lyon.vercel.app') {
+      location.replace('https://volt-studio-fr.vercel.app' + location.pathname + location.search + location.hash);
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#100d0b">
   <meta property="og:title" content="VOLT — Sites vitrines pour les commerces partout en France">
