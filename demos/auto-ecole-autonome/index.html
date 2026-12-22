@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Étude de refonte indépendante par VOLT. Démonstration interactive du choix de l’agence, du budget et du dossier pour le permis B.">
+<meta name="theme-color" content="#101d39">
+<meta property="og:title" content="Auto-École Autonome · Étude de refonte par VOLT">
+<meta property="og:description" content="Maquette non officielle. Comparateur de six forfaits, simulateur de budget et fiche de préparation imprimable.">
+<meta property="og:type" content="website">
+<title>Auto-École Autonome · Proposition de refonte par VOLT</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="type.css">
+<link rel="stylesheet" href="autonome.css">
+<script defer src="autonome.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/><path d="M2.4 10Q12 6 21.6 10M2.4 12Q10 13 10 21.6M21.6 12Q14 13 14 21.6"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M9 4H5v18h14V4h-4M8 11l1 1 2-2m-3 6 1 1 2-2m3-4h2m-2 5h2"/><rect x="9" y="2" width="6" height="4" rx="1"/></symbol>
+</defs></svg>
+<div class="studio"><div class="wrap row"><img src="assets/logo-volt-horizontal.webp" alt="VOLT" width="76" height="24"><span>Maquette non officielle</span><a href="#proposition" aria-haspopup="dialog">Le projet</a></div></div>
+<header class="wrap row">
+<a href="#accueil" class="brand" aria-label="Auto-école Autonome">
+<svg width="50" height="46" viewBox="0 0 50 46" fill="currentColor" aria-hidden="true"><path d="M0 43 20 3h10l20 40H36L26 12h-2L14 43Z"/><path d="M24.6 18h.8l.5 5h-1.8ZM24 27h2l.6 6h-3.2Zm-.9 10h3.8l.7 6h-5.2Z"/></svg>
+<span>Autonome<small>Auto-école</small></span></a>
+<nav class="row" aria-label="Navigation principale"><a href="#formules">Les formules</a><a href="#budget">Mon budget</a><a href="#agences">Nos agences</a></nav>
+<a href="#dossier" class="outline"><svg class="icon" aria-hidden="true"><use href="#list"/></svg>Mon dossier</a>
+</header>
+<main>
+<section class="hero wrap" id="accueil">
+<div class="intro">
+<div class="places" role="group" aria-label="Lieu de conduite"><button data-place="0" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Villefranche</button><button data-place="1" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Belleville</button></div>
+<h1>Le permis,<br><em>à votre rythme.</em></h1>
+<p id="local" aria-live="polite">À Villefranche-sur-Saône, prenez le volant à 450 m de la gare. Pour le code, à vous de choisir entre la salle et les cours en ligne.</p>
+<div class="actions"><a href="#formules" class="primary"><svg class="icon" aria-hidden="true"><use href="#wheel"/></svg>Comparer les forfaits</a><a class="text" href="#agences">Infos pratiques</a></div>
+</div>
+<figure><img src="assets/conduite.webp" width="1536" height="1024" fetchpriority="high" alt="Illustration d’une élève au volant d’une voiture bleue avec son enseignant">
+<svg class="way" viewBox="0 0 380 175" fill="none" aria-hidden="true">
+<path class="trace" d="M6 140C58 119 121 173 173 153S211 89 179 98C144 108 202 171 266 134S295 74 319 69" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+<g transform="translate(321 70) rotate(18)"><path fill="currentColor" fill-rule="evenodd" d="M0 0C-8-7-28-27-28-44a28 28 0 0 1 56 0C28-27 8-7 0 0Zm0-33a11 11 0 1 0 0-22 11 11 0 1 0 0 22Z"/></g></svg>
+</figure>
+</section>
+<section class="compare" id="formules"><div class="wrap">
+<p class="label">Permis B</p>
+<h2>Manuelle ou <em>automatique ?</em></h2>
+<p>Choisissez votre parcours pour comparer les deux boîtes de vitesses.</p>
+<div class="modes" role="group" aria-label="Parcours de formation">
+<button aria-pressed="true">Code + conduite</button><button aria-pressed="false">Code déjà obtenu</button><button aria-pressed="false">Conduite accompagnée</button>
+</div>
+<div class="pair" id="quotes" aria-live="polite"></div>
+<p class="fine" id="delta"></p>
+</div></section>
+<section id="budget" class="wrap split">
+<div><p class="label">Simulation</p><h2>Et si j’ajoute <br><em>des heures ?</em></h2><p>L’évaluation de départ permet d’estimer le nombre d’heures à prévoir. En attendant, testez plusieurs budgets.</p>
+<div class="hours"><button aria-label="Retirer une heure" id="less">−</button><output id="hours">0 h</output><button aria-label="Ajouter une heure" id="more">+</button><span>55 € par heure en plus</span></div></div>
+<div class="bill">
+<div class="row"><strong id="chosen"></strong><a href="#formules">Modifier</a></div>
+<div aria-live="polite" aria-atomic="true" id="estimate"></div>
+<p class="fine" id="exclusion"></p>
+<a href="#dossier" class="primary">Préparer mon dossier</a>
+</div>
+</section>
+<section id="dossier"><div class="wrap split">
+<div><p class="label">Avant l’inscription</p><h2>Mon <em>dossier.</em></h2>
+<p id="recap"></p><p>Voici les premières pièces à rassembler. L’école confirmera la liste selon votre situation.</p>
+<a href="https://autoecoleautonome.com/inscription.html" target="_blank" rel="noopener noreferrer" class="text">Liste complète sur le site officiel ↗</a></div>
+<div><div class="row meter"><strong>Mes préparatifs</strong><span id="progress" aria-live="polite"></span></div>
+<div id="items"></div>
+<button class="primary" id="print">Imprimer ma fiche</button>
+<p class="fine">Démonstration sans envoi. Aucun document à téléverser.</p>
+</div></div></section>
+<section id="agences" class="wrap split">
+<div><p class="label">Infos pratiques</p><h2>Où se <em>retrouver ?</em></h2>
+<div class="places" role="group" aria-label="Changer de ville"><button data-place="0" aria-pressed="true">Villefranche</button><button data-place="1" aria-pressed="false">Belleville</button></div></div>
+<div><div id="address" aria-live="polite"></div>
+<p>Cette maquette ne prend aucune inscription. Pour contacter l’école, rendez-vous sur son site officiel.</p>
+<a href="https://autoecoleautonome.com/pre-inscription" target="_blank" rel="noopener noreferrer" class="text">Préinscription sur le site officiel ↗</a></div>
+</section>
+</main>
+<footer><div class="wrap"><strong>VOLT · Proposition indépendante pour Auto-École Autonome</strong>
+<p>Projet de portfolio réalisé sans commande de l’école. Visuel généré par IA, sans lien avec l’équipe réelle. Tarifs indicatifs consultés le 21 décembre 2026 à confirmer auprès de l’école. Cette simulation ne vaut ni devis ni inscription.</p>
+<a href="#proposition" aria-haspopup="dialog">Les choix de conception et les sources</a></div></footer>
+<dialog aria-labelledby="title">
+<div class="inner">
+<div class="row"><b>VOLT &nbsp; / &nbsp; Étude de refonte</b><button id="close" aria-label="Fermer la présentation" autofocus>×</button></div>
+<h2 id="title">De la première visite<br><em>au premier cours.</em></h2>
+<p>Le site de l’école propose un questionnaire en quatre étapes et une préinscription en ligne. J’ai conçu cette maquette indépendante autour des trois questions qu’un élève peut se poser avant de s’inscrire.</p>
+<div class="ideas">
+<article><h3>Où vais-je conduire ?</h3><p>J’ai placé le choix de la ville en haut de page. À Belleville, l’élève voit aussitôt où il peut suivre les cours de code.</p><a href="#accueil">Tester les deux villes</a></article>
+<article><h3>Quel budget prévoir ?</h3><p>J’ai regroupé les six forfaits par parcours. L’élève peut comparer les deux boîtes, lire les échéances et ajouter des heures au budget.</p><a href="#formules">Comparer les forfaits</a></article>
+<article><h3>Que faut-il apporter ?</h3><p>La formule choisie suit l’élève jusqu’à sa fiche imprimable. La liste s’adapte selon qu’il a déjà le code ou qu’il le prépare.</p><a href="#dossier">Examiner la fiche</a></article>
+</div>
+<details><summary>À valider avec l’école avant publication</summary>
+<p>Pour la conduite accompagnée manuelle à 1 600 €, les textes consultés indiquent 550 € sur l’accueil et 600 € sur la page Permis pour l’échéance du code. Je ferais confirmer cet échéancier, puis j’utiliserais une seule grille pour alimenter toutes les pages.</p>
+<p>Il resterait à intégrer les photos et l’identité visuelle de l’école, à confirmer les modalités de Belleville et à relier le choix du forfait au questionnaire et au formulaire existants. Le prototype ne transmet aucune donnée à l’école.</p></details>
+<p class="fine">Sources de l’école consultées le 21 décembre 2026</p>
+<div class="sources"><a target="_blank" rel="noopener noreferrer" href="https://autoecoleautonome.com/">Accueil ↗</a><a target="_blank" rel="noopener noreferrer" href="https://autoecoleautonome.com/permis.html">Permis ↗</a><a target="_blank" rel="noopener noreferrer" href="https://autoecoleautonome.com/inscription.html">Pièces ↗</a><a target="_blank" rel="noopener noreferrer" href="https://autoecoleautonome.com/pre-inscription">Préinscription ↗</a></div>
+</div>
+</dialog>
+</body></html>
