@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CIAO · Maquette fictive VOLT</title>
+<style>@font-face{font-family:DM;src:url(../assets/DMSans_400Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(../assets/DMSans_700Bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Lora;src:url(../assets/Lora_400Regular_Italic.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Cormorant;src:url(../assets/CormorantGaramond_400Regular_Italic.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+:root{--accent:#24201d;--base:white;--line:color-mix(in srgb,currentColor 24%,transparent)}
+body{margin:0;color:var(--ink);background:var(--base);font:16px/1.45 DM,Arial,sans-serif}
+h1,h2,h3,p,figure,fieldset,legend{margin:0;padding:0;border:0}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:5px;padding:10px 15px;min-height:44px}
+button:disabled{opacity:.42;cursor:default}
+button:not(:disabled):hover{border-color:currentColor}
+button[aria-pressed=true],button.solid{background:var(--accent);color:var(--base);border-color:var(--accent)}
+button.solid{font-weight:bold;padding:13px 22px}
+button.solid:hover{filter:brightness(.91)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin:0 5%;height:76px;border-bottom:1px solid var(--line)}
+header b{font-size:25px;letter-spacing:-.055em}
+header span,footer,.minor{font-size:14px}
+footer{padding:18px 5%;justify-content:center;text-align:center;opacity:.8}
+main{width:90%;margin:auto}
+h1{font-size:clamp(34px,4vw,70px);letter-spacing:-.06em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(23px,2.4vw,34px);line-height:1.14;letter-spacing:-.04em}
+h3{font-size:19px;letter-spacing:-.025em}
+.choice{display:flex;flex-wrap:wrap;gap:8px}
+fieldset{min-width:0;margin-block:22px}
+legend,.caption{font-size:14px;font-weight:bold;margin-bottom:9px}
+.summary{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
+.summary p,.copy p{margin-block:8px}
+.duo{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:6%;padding-block:3.5vw}
+.space{padding:24px 0}
+.art{position:relative;overflow:hidden}
+.art>img{display:block;width:100%;height:100%;object-fit:cover}
+img,svg{display:block;max-width:100%}
+button.plain{padding-inline:0;text-decoration:underline;text-underline-offset:4px;border:0}
+.check{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:42px}
+input[type=checkbox]{height:19px;width:19px;accent-color:var(--accent);flex:none}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:32px;cursor:pointer;margin:0}
+output{display:block}
+dialog{background:var(--base);color:inherit;border:1px solid var(--line);border-radius:14px;padding:28px;width:min(92%,520px)}
+dialog::backdrop{background:#000a}
+dialog p{white-space:pre-line;margin:20px 0}
+dialog small{display:block;margin-bottom:18px;font-size:14px}
+.match{--ink:white;--base:#0b0c0e;--accent:#daff2d}
+.match header b,.match h1{transform:skew(-9deg);color:var(--accent);text-transform:uppercase}
+.match .duo{width:100%;padding-block:0;gap:0;grid-template-columns:1fr 1.15fr}
+.match .copy{padding:5% 10%}
+.match .art{height:clamp(530px,85vh,850px);display:grid;place-items:center}
+.match .art img{position:absolute;object-fit:contain;mask-image:linear-gradient(to right,black 70%,transparent)}
+.match .art strong{font-weight:bold;position:relative;font-size:12vw;line-height:.95;color:var(--accent);transform:skew(-11deg);letter-spacing:-.075em}
+.match button{border-radius:0}
+.match output{padding:19px;background:#1a1c20;border-left:3px solid var(--accent)}
+.match output b{color:var(--accent)}
+.match output p{margin:5px 0}
+.outfit{--base:#f3eee6;--ink:#42171d;--accent:#52121c}
+.outfit header b,.outfit h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em}
+.outfit .art{aspect-ratio:735/813;max-height:74vh;width:auto;justify-self:center}
+.outfit .art img{height:auto;max-height:74vh;object-fit:contain;width:auto}
+.outfit .pin,.trame .pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:36px;height:36px;min-height:0;padding:0;line-height:1;background:#fff;color:#2e1d15;border:1px solid #fff;box-shadow:0 0 0 6px #ffffff42}
+.outfit .pin[aria-pressed=true],.trame .pin[aria-pressed=true]{color:white;background:var(--accent);box-shadow:0 0 0 6px #260b0c33}
+.outfit button{border-radius:0}
+.outfit .tag{font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+.outfit #items{margin:18px 0}
+.outfit #pieces{list-style:none;padding:0}
+.outfit li{border-top:1px solid var(--line)}
+.flora{--ink:#501d14;--accent:#501d14;--base:#ffe9ce}
+.flora header b,.flora h1,.flora h2{font:italic 400 clamp(50px,5.3vw,82px)/1 Cormorant,Georgia,serif}
+.flora header b{font-size:38px}
+.flora .art{aspect-ratio:1/1;display:grid;place-items:center;border-radius:48% 48% 2px 2px;background:#edc498}
+.flora .art b{position:absolute;font:bold 12vw/1 DM;letter-spacing:-.06em;top:24%}
+.flora .art img{position:absolute;inset:auto 0 0;height:91%;object-fit:contain;transition:filter .5s,transform .4s;transform-origin:bottom}
+.flora button{border-radius:50px}
+.flora .money{font-size:30px}
+.flora #note{min-height:2.9em}
+.mc20{--base:#0b0d10;--ink:#f4f3ef;--accent:#e5e1d7}
+.mc20 header b{letter-spacing:.12em;font-size:20px}
+.mc20 header{height:60px}
+.mc20 .duo{grid-template-columns:1.7fr 1fr;width:100%;gap:0;padding:0;align-items:stretch}
+.mc20 .copy{padding:clamp(24px,3vw,50px)}
+.mc20 h1{font-weight:400;font-size:clamp(32px,3.2vw,55px)}
+.mc20 button{border-radius:2px}
+.mc20 .stage{display:grid;align-content:center;position:relative;background:radial-gradient(ellipse at 50% 52%,#adb2ba,#6c7077 53%,#22252a);padding:4%}
+.mc20 .stage h2{text-align:center;font:400 12vw/1 DM;letter-spacing:.04em;margin-bottom:-5.5vw;color:#f4f4f5}
+.vehicle{position:relative;isolation:isolate}
+.vehicle svg{width:100%;margin:auto;filter:drop-shadow(0 10px 10px #0005)}
+.vehicle:before{content:'';position:absolute;inset:81% 6% 3%;background:#000c;filter:blur(11px);border-radius:50%}
+.mc20 #angles{justify-content:center;margin-top:20px}
+.mc20 #angles button{border:1px solid #fffa;color:white;background:#1010149c}
+.mc20 #angles [aria-pressed=true]{background:white;color:#131418}
+.sw{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:8px;vertical-align:-2px;border:1px solid #8889}
+.mc20 .choice button{font-size:15px;padding-inline:12px}
+.mc20 .cost{font-size:24px}
+.mc20 #comparison{display:grid;grid-template-columns:1fr 1fr;gap:3vw;padding:26px 0}
+.mc20 #comparison article{min-width:0}
+.mc20 #comparison .vehicle{background:#696d74;margin:16px 0}
+.mc20 .summary .row{flex-wrap:wrap}
+.trame{--ink:#151e22;--accent:#a1371e;--base:#f7f5ee}
+.trame header b{letter-spacing:.08em}
+.trame .duo{grid-template-columns:1.55fr 1fr;gap:4%}
+.trame h1{font-weight:400}
+.trame .sheet{background:linear-gradient(#2435380e 1px,transparent 1px),linear-gradient(90deg,#2435380e 1px,transparent 1px);background-size:25px 25px;border:1px solid var(--line);padding:4%}
+.trame .sheet .caption{color:var(--accent);font-family:monospace;text-transform:uppercase}
+.trame svg{mix-blend-mode:multiply;filter:grayscale(1) brightness(1.11) contrast(1.09);width:100%}
+.trame .pin{width:32px;height:32px;font-size:14px}
+.trame .pin.done:after{content:'✓';position:absolute;top:-7px;right:-7px;color:white;background:#175947;border-radius:50%;padding:3px}
+.trame button{border-radius:0}
+.trame #priorities{margin-top:15px}
+.trame .room{padding:18px 0;border-top:1px solid var(--line);margin-top:20px}
+.trame .room p{margin-top:9px}
+.trame .row{flex-wrap:wrap}
+.ciao{--ink:#102447;--accent:#113fa4;--base:#f6fafc}
+.ciao header b,.ciao h1{font-weight:bold;transform:skew(-8deg);color:#103eae}
+.ciao .duo{align-items:start}
+.ciao .art{aspect-ratio:1;border-radius:20px}
+.ciao .flavour{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}
+.flavour b{margin-right:auto}
+.flavour i{height:20px;width:20px;border-radius:50%}
+.ciao button{border-radius:28px}
+.ciao .flavour button{width:38px;min-height:38px;padding:0;font-size:21px}
+.ciao .flavour span{text-align:center;min-width:25px}
+.ciao #slots{display:flex;gap:5px;margin:12px 0}
+.ciao #slots i{flex:1;height:24px;border-radius:4px;background:#dce4ec}
+.ciao .row{flex-wrap:wrap}
+.ciao #mix{margin-top:14px}
+.ciao .summary{border:0;margin-top:12px;padding:0}
+@media(max-width:800px){
+ header{height:60px}
+ header span{font-size:13px;text-align:right}
+ .duo,.mc20 .duo,.match .duo,.trame .duo{grid-template-columns:100%;gap:24px;padding-bottom:15px}
+ .match .art{height:clamp(180px,30vh,310px)}
+ .match .art img{mask-image:linear-gradient(to bottom,black 70%,transparent)}
+ .match .art strong,.flora .art b{font-size:22vw}
+ .match .copy,.mc20 .copy{padding:0 5%}
+ .outfit .art{max-height:none;width:min(92%,370px)}
+ .outfit .art img{width:100%;max-height:none}
+ .flora .art{max-width:370px;width:75%;margin:auto}
+ .mc20 .stage h2{font-size:20vw;margin-bottom:-9vw}
+ .mc20 #angles{margin-top:8px}
+ .mc20 #comparison{grid-template-columns:1fr}
+ .trame .pin{width:28px;height:28px}
+ .ciao .art{aspect-ratio:1.9}
+ .ciao .art img{object-position:center 73%}
+ button,select{font-size:15px;padding-inline:12px}
+ .choice{gap:7px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+</head><body class="ciao"><header><b>CIAO</b><span>Bar à saveurs</span></header>
+
+<main class="duo"><div><figure class="art"><img src="../assets/ciao.webp" alt="Assortiment de six canettes colorées"></figure>
+<div id="slots" aria-hidden="true"></div><div class="row"><b id="count"></b><button id="reset" class="plain">Vider le pack</button></div></div>
+<section class="copy"><h1>Votre mix idéal.</h1>
+<fieldset><legend>Format du pack</legend><div class="choice" id="size"></div></fieldset>
+<div id="mix"></div><button id="fill" class="plain">Compléter avec un assortiment</button>
+<div class="summary"><p id="price" aria-live="polite"></p><button class="solid" id="review">Voir mon panier</button></div>
+</section></main>
+<footer>Maquette fictive VOLT · Simulation locale, sans envoi ni achat</footer>
+<dialog id="recap" aria-labelledby="titre"><h2 id="titre"></h2><p></p><small>Exemple fictif. Aucune donnée transmise.</small><button class="solid">Revenir à la maquette</button></dialog>
+<script>'use strict';
+const q=s=>document.querySelector(s);
+const money=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:0});
+function button(parent,label,action,style=''){
+  const b=document.createElement('button');
+  b.type='button';
+  b.textContent=label;
+  b.className=style;
+  b.addEventListener('click',action);
+  parent.append(b);
+  return b;
+}
+function choices(parent,names,current,change){
+  const element=q(parent);
+  element.replaceChildren();
+  const select=i=>[...element.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  const list=names.map((name,i)=>button(element,name,()=>{select(i);change(i)}));
+  select(current);
+  return list;
+}
+function pin(parent,label,i,x,y,action){
+  const b=button(q(parent),String(i+1),action,'pin');
+  b.setAttribute('aria-label','Repère '+(i+1)+' · '+label);
+  b.style.left=x+'%';b.style.top=y+'%';
+  return b;
+}
+const recap=q('#recap');
+function preview(title,text){
+  q('#titre').textContent=title;
+  q('#recap p').textContent=text;
+  recap.showModal();
+}
+q('#recap button').onclick=()=>recap.close();
+
+'use strict';
+const flavours=['Grenade','Litchi','Orange','Citron vert','Coco','Raisin'];
+const hues=['#dc1643','#ba278b','#f48513','#1e9b55','#006bc6','#5927a8'];
+const counts=flavours.map(()=>0);
+let capacity=6;
+const used=()=>counts.reduce((sum,n)=>sum+n,0);
+const amount=()=>used()*250;
+const discount=()=>capacity===12&&used()===12?amount()/10:0;
+const price=cents=>(cents/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const controls=flavours.map((name,i)=>{
+  const div=document.createElement('div');
+  div.className='flavour';
+  div.innerHTML='<i style="background:'+hues[i]+'"></i><b>'+name+'</b>';
+  const minus=button(div,'−',()=>{if(counts[i])counts[i]--;update()});
+  minus.setAttribute('aria-label','Retirer '+name);
+  const number=document.createElement('span');
+  div.append(number);
+  const plus=button(div,'+',()=>{if(used()<capacity)counts[i]++;update()});
+  plus.setAttribute('aria-label','Ajouter '+name);
+  q('#mix').append(div);
+  return {minus,number,plus};
+});
+const sizes=choices('#size',['6 canettes','12 canettes (−10 %)'],0,i=>{capacity=i?12:6;update()});
+function update(){
+  const n=used();
+  sizes[0].disabled=n>6;
+  sizes[0].title=n>6?'Retirez des canettes pour revenir à six':'';
+  q('#count').textContent=n+' / '+capacity+' canettes';
+  q('#slots').replaceChildren();
+  const colors=[];
+  controls.forEach(({minus,number,plus},i)=>{
+    minus.disabled=counts[i]===0;
+    number.textContent=counts[i];
+    plus.disabled=n>=capacity;
+    for(let j=0;j<counts[i];j++)colors.push(hues[i]);
+  });
+  for(let i=0;i<capacity;i++){
+    const slot=document.createElement('i');
+    if(i<n)slot.style.background=colors[i];
+    q('#slots').append(slot);
+  }
+  q('#price').textContent=(n===capacity?'Pack complet':'Encore '+(capacity-n)+' à choisir')+' · '+price(amount()-discount())+(discount()?' au lieu de '+price(amount()):'');
+  q('#review').disabled=n!==capacity;
+  q('#fill').disabled=n===capacity;
+  q('#reset').disabled=!n;
+}
+q('#fill').onclick=()=>{
+  while(used()<capacity)counts[counts.indexOf(Math.min(...counts))]++;
+  update();
+};
+q('#reset').onclick=()=>{counts.fill(0);update()};
+q('#review').onclick=()=>preview('Mon pack de '+capacity,counts.map((n,i)=>n?n+' × '+flavours[i]:'').filter(Boolean).join('\n')+'\n\n'+capacity+' × 2,50 €'+(discount()?'\nRemise de '+price(discount()):'')+'\nTotal '+price(amount()-discount()));
+update();
+</script></body></html>

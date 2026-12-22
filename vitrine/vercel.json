@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "headers": [
+    {
+      "source": "/assets/(.*).woff",
+      "headers": [{"key": "Access-Control-Allow-Origin", "value": "*"}]
+    }
+  ]
+}

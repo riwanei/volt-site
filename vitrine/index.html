@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100d0b">
+  <meta property="og:title" content="VOLT — Création de sites vitrines à Lyon">
+  <meta property="og:description" content="Du premier croquis à la page interactive, explorez neuf maquettes et découvrez les étapes de création.">
+  <meta property="og:type" content="website">
+  <title>VOLT — Création de sites vitrines à Lyon</title>
+  <meta name="description" content="Studio web indépendant à Lyon. Je crée des sites vitrines pour les indépendants à Lyon et dans les environs. Comparez une page sur modèle à 800 € et une création sur mesure à partir de 1 200 €.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && performance.getEntriesByType('navigation')[0]?.type!=='back_forward') {
+      document.documentElement.classList.add('starting');
+      window.introSafety = setTimeout(()=>document.documentElement.classList.remove('starting'),4300);
+    }
+  </script>
+  <link rel="preload" href="assets/logo-volt-horizontal.webp" as="image">
+  <link rel="preload" href="assets/foudre.webp" as="image">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="creation.css">
+  <link rel="stylesheet" href="galerie.css">
+  <link rel="stylesheet" href="projets.css">
+  <link rel="stylesheet" href="orage.css">
+  <script defer src="orage.js"></script>
+  <script defer src="intro.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="creation.js"></script>
+</head>
+<body>
+  <div id="intro" role="dialog" aria-modal="true" aria-label="Animation du logo VOLT">
+    <canvas aria-hidden="true"></canvas>
+    <div class="depth" aria-hidden="true"><div class="mark"><img width="1672" height="940" alt="" src="assets/logo-volt-horizontal.webp"><i></i></div></div>
+    <button id="skip">Passer l’intro <svg aria-hidden="true" class="i i-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </div>
+  <div id="content">
+  <header id="bar">
+    <div class="wrap bar-inner">
+      <a href="#accueil" class="brand" aria-label="VOLT, accueil"><img src="assets/logo-volt-horizontal.webp" width="1672" height="940" alt="VOLT"></a>
+      <nav id="links" aria-label="Menu principal">
+        <a href="#accueil" aria-current="location">Accueil</a>
+        <a href="#projets">Maquettes</a>
+        <a href="#methode">Méthode</a>
+        <a href="#offres">Offres</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="tel:+33749072309" class="phone"><svg aria-hidden="true" class="i i-phone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.2c-.35-.88-1.09-1.25-2-.98L3.2 3.1C1.8 3.63 2 6.46 2.67 8.44a21 21 0 0 0 12.9 12.89c1.98.66 4.8.88 5.34-.55l.87-2.28c.27-.9-.1-1.65-.98-2l-4.1-1.73c-.67-.3-1.3-.13-1.85.4l-1.64 1.65A15 15 0 0 1 7.18 10.8l1.65-1.65c.53-.54.7-1.18.4-1.85Z"/></svg><span>07 49 07 23 09</span></a>
+      <button id="menu" aria-label="Ouvrir le menu" aria-controls="links" aria-expanded="false"><svg aria-hidden="true" class="i i-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg aria-hidden="true" class="i i-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="accueil">
+      <div class="storm" aria-hidden="true">
+        <img src="assets/foudre.webp" alt="" fetchpriority="high">
+        <div class="landscape" hidden>
+          <div class="wind"><i></i><i></i><i></i></div>
+          <div class="low-cloud"><div class="wind"><i></i><i></i><i></i></div></div>
+          <div class="horizon"></div>
+          <canvas class="discharge" width="1160" height="740"></canvas>
+          <div class="ridge"></div>
+          <div class="impact"></div>
+        </div>
+      </div>
+      <div class="wrap hero-inside">
+        <div class="copy">
+          <div class="eyebrow">Studio web indépendant <i></i> Lyon</div>
+          <h1>Votre métier,<br><em>en pleine lumière.</em></h1>
+          <p>Je crée des sites vitrines pour les artisans et les indépendants de la région lyonnaise. On commence par ce que vos clients vous demandent au téléphone.</p>
+          <div class="actions">
+            <button class="btn primary" data-contact><svg aria-hidden="true" class="i i-bolt" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke-width="1" d="M14.4 1 3.9 13h7.6L9.2 23 20.4 9.4H13Z"/></svg>Parler de mon projet</button>
+            <a class="btn outline" href="#projets">Voir des exemples</a>
+          </div>
+        </div>
+        <div class="hero-bottom">
+          <a href="#projets" class="scroll"><svg aria-hidden="true" class="i i-mouse" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="1" width="14" height="22" rx="7"/><path d="M12 6v4"/></svg>Défiler pour découvrir</a>
+          <div class="weather-actions">
+            <button type="button" id="weather-toggle" hidden aria-label="Mettre l’orage en pause" title="Mettre l’orage en pause">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="stop-weather" d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/><path class="start-weather" d="M5 3v14l12-7Z"/></svg>
+            </button>
+            <button id="replay"><span><svg aria-hidden="true" class="i i-play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7a1 1 0 0 1 1.5-.85l12.18 7.29a1 1 0 0 1 0 1.72L7.5 20.15A1 1 0 0 1 6 19.3Z" fill="currentColor" stroke="none"/></svg></span>Revoir l’intro</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="projets" class="wrap block">
+      <div class="eyebrow">9 maquettes à essayer</div>
+      <div class="section-top">
+        <h2>De la vitrine <em>au configurateur.</em></h2>
+        <p>Choisissez un exemple et testez-le comme le ferait un client. Les projets sont fictifs.</p>
+      </div>
+      <div class="levels" role="group" aria-label="Complexité des maquettes">
+        <button data-level="mix" aria-pressed="true">Sélection</button>
+        <button data-level="simple" aria-pressed="false">Simples</button>
+        <button data-level="inter" aria-pressed="false">Intermédiaires</button>
+        <button data-level="avance" aria-pressed="false">Avancées</button>
+        <button data-level="tout" aria-pressed="false">Toutes</button>
+      </div>
+      <div class="projects" aria-label="Maquettes" aria-live="polite">
+        <a class="work boutique-sample boutique" data-work="boutique" data-group="simple" data-pick href="demos/boutique.html">
+          <div class="visual"><img loading="lazy" src="assets/boutique.webp" alt=""><strong aria-hidden="true">La Seconde<br>Pièce</strong><span><svg aria-hidden="true" class="i i-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4"/></svg></span></div>
+          <div class="meta"><span>Simple</span> · Mode vintage</div>
+          <h3>La Seconde Pièce</h3><p>Découvrir les arrivages et préparer une visite.</p>
+        </a>
+        <a class="work nettoyage-sample nettoyage" data-work="nettoyage" data-group="simple"  href="demos/nettoyage.html">
+          <div class="visual"><img loading="lazy" src="assets/nettoyage.webp" alt=""><strong aria-hidden="true">Clair Atelier</strong><span><svg aria-hidden="true" class="i i-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4"/></svg></span></div>
+          <div class="meta"><span>Simple</span> · Nettoyage</div>
+          <h3>Clair Atelier</h3><p>Identifier les informations utiles pour un devis.</p>
+        </a>
+        <a class="work couture-sample couture" data-work="couture" data-group="simple"  href="demos/couture.html">
+          <div class="visual"><img loading="lazy" src="assets/couture.webp" alt=""><strong aria-hidden="true">Fil &amp; Forme</strong><span><svg aria-hidden="true" class="i i-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4"/></svg></span></div>
+          <div class="meta"><span>Simple</span> · Retouches</div>
+          <h3>Fil &amp; Forme</h3><p>Consulter les retouches proposées avant de venir.</p>
+        </a>
+        <a class="work match-sample " data-work="match" data-group="inter" data-pick href="demos/match.html">
+          <div class="visual"><img loading="lazy" src="assets/match.webp" alt=""><strong aria-hidden="true">MATCH</strong><span><svg aria-hidden="true" class="i i-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4"/></svg></span></div>
+          <div class="meta"><span>Intermédiaire</span> · Club de tennis</div>
+          <h3>MATCH</h3><p>Trouver un cours selon son niveau et ses disponibilités.</p>
+        </a>
+        <a class="work outfit-sample " data-work="outfit" data-group="inter"  href="demos/outfit.html">
+          <div class="visual"><img loading="lazy" src="assets/outfit.webp" alt=""><strong aria-hidden="true">OUTFIT</strong><span><svg aria-hidden="true" class="i i-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4"/></svg></span></div>
+          <div class="meta"><span>Intermédiaire</span> · Prêt-à-porter</div>
+          <h3>OUTFIT</h3><p>Explorer une tenue et choisir la taille de chaque pièce.</p>
+        </a>
+        <a class="work flora-sample " data-work="flora" data-group="inter"  href="demos/flora.html">
+          <div class="visual"><img loading="lazy" src="assets/pavots.webp" alt=""><strong aria-hidden="true">Flora</strong><span><svg aria-hidden="true" class="i i-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4"/></svg></span></div>
+          <div class="meta"><span>Intermédiaire</span> · Maison florale</div>
+          <h3>Flora</h3><p>Composer un bouquet et voir son prix évoluer.</p>
+        </a>
+        <a class="work mc20-sample " data-work="mc20" data-group="avance" data-pick href="demos/mc20.html">
+          <div class="visual"><img loading="lazy" src="assets/mc20.webp" alt=""><strong aria-hidden="true">MC20</strong><span><svg aria-hidden="true" class="i i-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4"/></svg></span></div>
+          <div class="meta"><span>Avancée</span> · Automobile</div>
+          <h3>MC20</h3><p>Configurer un coupé et comparer deux versions côte à côte.</p>
+        </a>
+        <a class="work trame-sample " data-work="trame" data-group="avance"  href="demos/trame.html">
+          <div class="visual"><img loading="lazy" src="assets/trame.webp" alt=""><strong aria-hidden="true">TRAME</strong><span><svg aria-hidden="true" class="i i-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4"/></svg></span></div>
+          <div class="meta"><span>Avancée</span> · Architecture</div>
+          <h3>TRAME</h3><p>Explorer un plan et préparer un projet pièce par pièce.</p>
+        </a>
+        <a class="work ciao-sample " data-work="ciao" data-group="avance"  href="demos/ciao.html">
+          <div class="visual"><img loading="lazy" src="assets/ciao.webp" alt=""><strong aria-hidden="true">CIAO</strong><span><svg aria-hidden="true" class="i i-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4"/></svg></span></div>
+          <div class="meta"><span>Avancée</span> · Boissons</div>
+          <h3>CIAO</h3><p>Créer un assortiment et tester un panier avec remise.</p>
+        </a>
+      </div>
+      <p class="demo-note">Les fonctions sur mesure font l’objet d’un devis. Les prix et disponibilités dans les démos sont fictifs.</p>
+    </section>
+    <section class="wrap block" id="methode" aria-labelledby="process-title">
+      <div id="showcase" data-step="5" data-tone="ivoire">
+        <div class="method-title">
+          <div class="eyebrow">Galerie de styles</div>
+          <h2 id="process-title">De la photo<br><em>à la page web.</em></h2>
+        </div>
+        <div class="examples" role="group" aria-label="Choisir un univers">
+            <button data-example="match" aria-pressed="false"><span><img src="assets/match.webp" fetchpriority="low" alt=""></span>Tennis</button>
+            <button data-example="outfit" aria-pressed="false"><span><img src="assets/outfit.webp" fetchpriority="low" alt=""></span>Mode</button>
+            <button data-example="mc20" aria-pressed="false"><span><img src="assets/mc20.webp" fetchpriority="low" alt=""></span>Auto</button>
+            <button data-example="ciao" aria-pressed="false"><span><img src="assets/ciao.webp" fetchpriority="low" alt=""></span>Boisson</button>
+            <button data-example="flora" aria-pressed="true"><span><img src="assets/pavots.webp" fetchpriority="low" alt=""></span>Fleurs</button>
+            <button data-example="trame" aria-pressed="false" aria-label="Archi · Architecture"><span><img src="assets/trame.webp" fetchpriority="low" alt=""></span>Archi</button>
+        </div>
+        <div class="theatre">
+          <div class="poster concept" hidden role="img">
+            <div class="paper" aria-hidden="true">
+              <svg class="composition" viewBox="0 0 1000 645" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="edges">
+                    <stop stop-color="white" stop-opacity="0"/>
+                    <stop offset=".18" stop-color="white"/>
+                    <stop offset=".82" stop-color="white"/>
+                    <stop offset="1" stop-color="white" stop-opacity="0"/>
+                  </linearGradient>
+                  <mask id="feather"><rect width="736" height="981" fill="url(#edges)"/></mask>
+                  <clipPath id="tennis-front">
+                    <circle cx="322" cy="288" r="38"/><circle cx="409" cy="429" r="37"/>
+                    <circle cx="337" cy="512" r="40"/><circle cx="382" cy="722" r="42"/>
+                    <path d="M398 648 Q401 486 474 379 Q578 261 625 376 L627 396 Q586 260 478 400 Q416 511 416 641 Z"/>
+                  </clipPath>
+                  <clipPath id="look-cut">
+                    <path d="M145 7 L292 4 Q300 7 300 24 L311 84 Q326 62 352 67 L369 52 Q378 44 435 52 Q460 53 466 85 L485 96 Q513 100 511 131 Q566 136 609 173 Q666 238 700 378 Q719 451 678 531 L650 614 L582 592 L605 444 L597 435 L596 374 L583 373 Q580 543 575 575 L548 664 L539 665 Q541 785 495 791 Q420 798 455 657 L420 655 Q389 758 353 777 Q309 766 329 536 L320 399 L307 424 L307 793 L129 801 L105 789 L99 321 L57 318 Q37 315 55 190 Q59 176 104 171 L142 20 Z"/>
+                  </clipPath>
+                  <clipPath id="coupe-cut">
+                    <path d="M38 207 Q39 174 95 161 Q82 83 165 103 L205 125 Q218 62 309 69 L327 68 L349 80 L385 80 L399 68 Q494 68 512 98 L525 121 Q590 75 622 112 Q637 123 635 161 Q696 164 701 222 Q718 311 690 394 L666 402 L612 416 L466 437 L289 437 L81 407 L45 392 Q21 294 38 207Z"/>
+                  </clipPath>
+                  <clipPath id="back-cut">
+                    <path d="M33 751 Q28 619 90 590 L147 588 L154 571 Q100 565 126 550 Q142 547 159 555 L196 558 Q225 484 286 489 L448 489 Q511 486 539 557 L575 557 Q619 538 621 559 L580 573 L591 587 Q692 576 697 693 L700 790 L687 850 L630 868 L479 892 L249 892 L98 866 L47 856 Z"/>
+                  </clipPath>
+                  <clipPath id="cans-cut">
+                    <path d="M19 285 Q16 268 108 263 L153 439 L135 270 Q135 249 218 250 L253 437 L246 262 Q245 244 332 248 L347 474 L361 265 Q363 241 446 258 L429 445 L477 267 Q484 254 556 278 L517 450 L573 291 Q583 278 654 308 L568 559 L76 555Z"/>
+                  </clipPath>
+                  <g id="product-photo"><image class="source-image" x="0" y="0"/></g>
+                </defs>
+                <ellipse class="floor" cx="500" cy="511" rx="278" ry="17" fill="#120603" opacity=".6"/>
+                <g class="position">
+                  <use class="subject" href="#product-photo"/>
+                </g>
+                <text class="word" text-anchor="middle" lengthAdjust="spacingAndGlyphs"></text>
+                <g class="position foreground"><use href="#product-photo"/></g>
+              </svg>
+              <svg class="sheet" viewBox="0 0 1000 645" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <pattern id="grid-trame" patternUnits="userSpaceOnUse" width="32" height="32">
+                    <path d="M32 0H0V32" stroke="currentColor" fill="none" stroke-width="1"/>
+                  </pattern>
+                  <clipPath id="facade-crop">
+                    <path d="M49 432V333L97 269L158 242L211 181H627L651 257L685 269V432Z"/>
+                  </clipPath>
+                  <clipPath id="floor-crop">
+                    <path d="M85 479H643V540H657V731H642V820H85Z"/>
+                  </clipPath>
+                  <clipPath id="roofline">
+                    <path transform="translate(-24 -85) scale(1.43)" clip-rule="evenodd" d="M0 0H736V1104H0Z M175 251H264V228H427V255H493V273H534V282L517 291V327H199V276L175 263Z"/>
+                  </clipPath>
+                  <clipPath id="glass-circle"><circle r="139" id="glass-spot"/></clipPath>
+                  <image id="trame-photo" href="assets/trame.webp" width="736" height="1104"/>
+                  <g id="drawing-elevation" transform="translate(-24 -85) scale(1.43)" clip-path="url(#facade-crop)">
+                    <use href="#trame-photo"/>
+                  </g>
+                  <g id="drawing-plan" transform="translate(78 -531) scale(1.315)" clip-path="url(#floor-crop)">
+                    <use href="#trame-photo"/>
+                    <!-- Cartouches graphiques de la maquette, sans modifier la photo source. -->
+                    <g fill="#fff">
+                      <rect x="162" y="596" width="54" height="14"/>
+                      <rect x="310" y="553" width="59" height="10"/>
+                      <rect x="479" y="624" width="45" height="13"/>
+                      <rect x="268" y="687" width="39" height="11"/>
+                      <rect x="311" y="687" width="17" height="9"/>
+                      <rect x="401" y="728" width="20" height="11"/>
+                      <rect x="387" y="667" width="44" height="12"/>
+                      <rect x="280" y="740" width="44" height="14"/>
+                    </g>
+                    <rect x="298" y="573" width="75" height="22" fill="#929292"/>
+                    <g font-family="DM, sans-serif" font-size="9" text-anchor="middle" fill="#333">
+                      <text x="188" y="606">01</text>
+                      <text x="335" y="561">02</text>
+                      <text x="501" y="633">03</text>
+                      <text x="409" y="677">REPAS</text>
+                      <text x="302" y="751">BAIN</text>
+                    </g>
+                  </g>
+                  <path id="registration" d="M-11 0H11 M0 -11V11"/>
+                </defs>
+                <g class="specs">
+                  <rect x="49" y="85" width="902" height="463" fill="url(#grid-trame)" opacity=".15"/>
+                  <path d="M29 85H971M29 548H971M49 65V568M951 65V568" stroke="currentColor" opacity=".42" fill="none"/>
+                  <g stroke="var(--marker)" stroke-width="2">
+                    <use href="#registration" x="49" y="85"/><use href="#registration" x="951" y="85"/>
+                    <use href="#registration" x="49" y="548"/><use href="#registration" x="951" y="548"/>
+                  </g>
+                </g>
+                <use class="tracing" href="#drawing-elevation"/>
+                <g class="sheet-title" fill="currentColor" text-anchor="middle">
+                  <text class="front-view" x="500" y="305" font-size="268" textLength="892" lengthAdjust="spacingAndGlyphs">TRAME</text>
+                  <text class="plan-view" x="0" y="0" transform="translate(161 317) rotate(-90)" font-size="131" textLength="440" lengthAdjust="spacingAndGlyphs">TRAME</text>
+                </g>
+                <g class="specs front-view" fill="none" stroke="var(--marker)" stroke-width="1.7">
+                  <path d="M49 524H951M143 517l-14 14m326-14-14 14m331-14-14 14"/>
+                </g>
+                <g id="glass">
+                  <g clip-path="url(#glass-circle)">
+                    <rect width="1000" height="645" fill="var(--paper)"/>
+                    <use class="tracing" id="enlarged" href="#drawing-elevation"/>
+                  </g>
+                  <circle id="glass-rim" r="139" stroke="var(--marker)" stroke-width="4" fill="none"/>
+                </g>
+              </svg>
+              <img class="original" alt="" loading="lazy">
+              <div class="imprint">
+                <div class="mast"><b></b><span></span><span></span></div>
+                <div class="signature"><span><strong></strong><br><i></i></span><b></b></div>
+              </div>
+            </div>
+          </div>
+          <div class="poster" role="img" aria-label="Maquette fictive de la maison florale Flora. Deux pavots s’entrelacent avec les lettres du nom.">
+            <div class="paper" aria-hidden="true">
+              <img src="assets/pavots.webp" class="petals" alt="" loading="lazy">
+              <div class="flora">FLORA</div>
+              <img src="assets/pavots.webp" class="petals above" alt="" loading="lazy">
+              <div class="flora letter-front">FLORA</div>
+              <div class="imprint">
+                <div class="mast"><b>✳</b><span>Maison florale</span><span>Lyon, France</span></div>
+                <div class="signature"><span>Bouquets de saison<br><i>et décors de mariage</i></span><b>Demander un devis</b></div>
+              </div>
+            </div>
+          </div>
+          <button id="magnify" aria-label="Loupe" aria-pressed="false" title="Loupe · Déplacez le doigt, la souris ou les flèches du clavier" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6.5 10h7"/><path class="plus" d="M10 6.5v7"/></svg>
+          </button>
+          <button id="change-view" hidden>Voir le plan</button>
+          <button id="flip-car" hidden>Voir l’arrière ↻</button>
+          <div class="timeline" role="group" aria-label="Étapes de création">
+            <button data-phase="1" aria-pressed="false">Photo</button>
+            <button data-phase="2" aria-pressed="false">Titre</button>
+            <button data-phase="3" aria-pressed="false">Relief</button>
+            <button data-phase="4" aria-pressed="false">Contact</button>
+            <button data-phase="5" aria-pressed="true">Finition</button>
+          </div>
+        </div>
+        <div class="explain">
+          <div aria-live="polite" aria-atomic="true" class="instruction">
+            <h3 id="stage-label">5 / 5 · La touche finale</h3>
+            <p id="stage-copy">J’ajuste les ombres et le grain du papier. Essayez les trois palettes pour voir comment la même page change de ton.</p>
+          </div>
+          <div class="swatches" role="group" aria-label="Palette de la maquette">
+            <button data-palette="ivoire" aria-pressed="true">Ivoire</button>
+            <button data-palette="foret" aria-pressed="false">Forêt</button>
+            <button data-palette="moka" aria-pressed="false">Moka</button>
+          </div>
+          <div class="demo-actions">
+            <button class="btn primary" id="walk">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1 15 8 3 15Z"/></svg>
+              <span>Voir les 5 étapes</span>
+            </button>
+            <button id="enlarge"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7V2H7 M13 2H18V7 M18 13V18H13 M7 18H2V13"/></svg><span>Grand format</span></button>
+          </div>
+          <button id="try-demo">Essayer la maquette</button>
+          <div class="gallery-foot">
+            <p class="fiction">Flora · Maquette fictive</p>
+            <button data-contact="" id="use-style" data-inspiration="Flora">Parler de ce style <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <dialog id="presentation" aria-label="Présentation des maquettes">
+      <button class="close" aria-label="Fermer la présentation" autofocus><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </dialog>
+    <section id="offres" class="block ruled">
+      <div class="wrap">
+        <div class="eyebrow">Offres et tarifs</div>
+        <h2>Sur modèle ou <em>sur mesure ?</em></h2>
+        <p class="lead">Dans les trois cas, je réalise votre page et je vous remets vos fichiers et vos accès.</p>
+        <details class="compare">
+          <summary>Que changent les 400 € de différence ?<i></i></summary>
+          <div class="compare-grid">
+            <figure>
+              <div class="poster" role="img" aria-label="Flora sur modèle, avec le texte à gauche et une photo de pavots à droite.">
+                <div class="paper simple" aria-hidden="true">
+                  <div class="mast"><b>✳</b><span>Maison florale</span><span>Lyon, France</span></div>
+                  <div class="simple-copy"><strong>Flora</strong><span>Bouquets de saison<br>et décors de mariage</span><div class="signature"><b>Demander un devis</b></div></div>
+                  <div class="still"><img src="assets/pavots.webp" loading="lazy" alt=""></div>
+                </div>
+              </div>
+              <figcaption><strong>Sur modèle · 800 €</strong>Je garde la structure du modèle. Pour Flora, je remplace la photo, les textes et les couleurs. Le titre reste à gauche, les fleurs à droite.</figcaption>
+            </figure>
+            <figure data-step="5">
+          <div class="poster" role="img" aria-label="Maquette fictive de la maison florale Flora. Deux pavots s’entrelacent avec les lettres du nom.">
+            <div class="paper" aria-hidden="true">
+              <img src="assets/pavots.webp" class="petals" alt="" loading="lazy">
+              <div class="flora">FLORA</div>
+              <img src="assets/pavots.webp" class="petals above" alt="" loading="lazy">
+              <div class="flora letter-front">FLORA</div>
+              <div class="imprint">
+                <div class="mast"><b>✳</b><span>Maison florale</span><span>Lyon, France</span></div>
+                <div class="signature"><span>Bouquets de saison<br><i>et décors de mariage</i></span><b>Demander un devis</b></div>
+              </div>
+            </div>
+          </div>
+
+              <figcaption><strong>Sur mesure · 1 200 €</strong>Je dessine la page autour du travail de la fleuriste. Ici, les pétales passent entre les lettres et la demande de devis accompagne les bouquets de mariage.</figcaption>
+            </figure>
+          </div>
+          <p>Flora est un exemple fictif. La différence de prix vient du travail de conception. Le suivi mensuel reste facultatif.</p>
+        </details>
+        <div class="offers">
+          <article>
+            <div class="prism" aria-hidden="true"><div class="slabs"><i></i><i></i><i></i><i><svg viewBox="0 0 48 48" fill="currentColor"><path d="M29 2 7 28h14l-2 18 22-27H26z"/></svg></i></div></div>
+            <h3><span>VOLT</span> Suivi</h3>
+            <p>Une page simple sur modèle, avec vos couleurs, vos photos et vos textes.</p>
+            <div class="price">800 € <small>la création</small></div>
+            <div class="detail"><b>50 € par mois en option</b><p>Regroupez vos petites modifications en une demande par mois. Je vous réserve 30 min maximum, échanges et publication compris, sans report.</p></div>
+            <button class="btn outline" data-contact="Suivi" aria-label="Partir d’un modèle avec VOLT Suivi">Partir d’un modèle</button>
+          </article>
+          <article>
+            <div class="prism" aria-hidden="true"><div class="slabs"><i></i><i></i><i></i><i><svg viewBox="0 0 48 48" fill="currentColor"><path d="M6 4 19 43l6-14 12 13 6-6-13-12 13-6Z"/></svg></i></div></div>
+            <h3><span>VOLT</span> À la demande</h3>
+            <p>Une page sur mesure. Je dessine la mise en page et j’organise vos contenus avec vous.</p>
+            <div class="price">1 200 € <small>la création</small></div>
+            <div class="detail"><b>Interventions sur devis</b><p>Une prestation à ajouter dans six mois ? Vous me dites ce qui change. Je vous envoie un devis et je commence après votre accord.</p></div>
+            <button class="btn outline" data-contact="À la demande" aria-label="Créer ma page sur mesure avec VOLT À la demande">Créer ma page sur mesure</button>
+          </article>
+          <article>
+            <div class="prism" aria-hidden="true"><div class="slabs"><i></i><i></i><i></i><i><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 0C27 18 30 21 48 24 30 27 27 30 24 48 21 30 18 27 0 24 18 21 21 18 24 0Z"/></svg></i></div></div>
+            <h3><span>VOLT</span> Autonomie</h3>
+            <p>Une page sur mesure et deux heures en tête-à-tête pour apprendre à la modifier.</p>
+            <div class="price">2 000 € <small>en une fois</small></div>
+            <div class="detail"><b>2 h de formation individuelle</b><p>On travaille sur votre site. Vous gardez un guide personnalisé et des tutoriels vidéo. Je réponds à vos questions pendant 30 jours après la livraison.</p></div>
+            <button class="btn outline" data-contact="Autonomie" aria-label="Apprendre à gérer mon site avec VOLT Autonomie">Apprendre à gérer mon site</button>
+          </article>
+        </div>
+        <p class="fine">Prix hors TVA éventuelle. Nom de domaine et hébergement facturés séparément par les fournisseurs, à votre charge. Toute nouvelle page ou fonctionnalité fait l’objet d’un devis.</p>
+      </div>
+    </section>
+    <section id="faq" class="wrap block">
+      <div><div class="eyebrow">FAQ</div><h2>Vos <em>questions.</em></h2></div>
+      <div class="questions"><details><summary>Que contient ma page vitrine ?<i></i></summary><p>Votre activité, jusqu’à six prestations, votre zone d’intervention et vos coordonnées. Un bouton permet aux visiteurs de préparer une demande par e-mail. La page s’adapte aux écrans mobiles. J’intègre aussi les mentions légales que vous me fournissez.</p></details><details><summary>Comment démarre le projet ?<i></i></summary><p>Racontez-moi un appel récent. Qu’est-ce que la personne voulait savoir avant de se déplacer ou de demander un devis ? On part de là pour choisir les informations à mettre en avant. Vous me confiez ensuite votre logo, vos photos, vos textes et vos coordonnées. Je vous montre la page et vous regroupez vos retours pour la série de corrections incluse.</p></details><details><summary>Quel délai prévoir ?<i></i></summary><p>Dès que j’ai vos contenus et le règlement de départ, je vise trois jours ouvrés pour vous montrer une première version. Je précise les dates dans votre devis.</p></details><details><summary>Puis-je garder mon nom de domaine ?<i></i></summary><p>Oui. Vous gardez vos comptes de domaine et d’hébergement à votre nom. Je vous aide à publier la page sur votre hébergement après vérification de sa compatibilité. Si un achat est nécessaire, vous en validez le coût au préalable.</p></details><details><summary>Est-ce que je peux payer 800 € sans abonnement ?<i></i></summary><p>Oui. À 800 €, je pars d’un modèle existant dont je conserve la structure. Vous pouvez me confier les petites mises à jour pour 50 € par mois si vous le souhaitez. Avec la formule À la demande, je conçois une mise en page sur mesure dès le départ.</p></details><details><summary>Que couvrent les 30 jours d’assistance ?<i></i></summary><p>Avec Autonomie, vous pouvez me poser vos questions pendant les 30 jours qui suivent la livraison. Par exemple, je vous aide à retrouver la bonne photo à remplacer ou à restaurer une sauvegarde. Si vous souhaitez ajouter une page ou une fonctionnalité, je vous prépare un devis.</p></details><details><summary>Puis-je modifier ma page moi-même ?<i></i></summary><p>Oui, quelle que soit la formule. Avec Autonomie, on prend deux heures pour le faire ensemble. Vous sauvegardez votre page, changez un texte ou une photo, puis testez la publication et le retour en arrière. Vous repartez avec votre guide personnalisé et des tutoriels vidéo adaptés à votre site.</p></details></div>
+    </section>
+    <section id="contact" class="block ruled">
+      <div class="wrap">
+        <div class="eyebrow">Contact</div>
+        <h2>On en <em>parle ?</em></h2><p class="invitation">Vous avez déjà un site ? Envoyez-moi le lien et dites-moi ce qui vous gêne. Si vous démarrez, quelques mots sur votre métier suffisent.</p>
+        <div class="actions"><button data-contact class="btn primary"><svg aria-hidden="true" class="i i-chat" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 20c5.1 0 9-3.8 9-8.6S17.65 3 12 3 2 6.6 2 11.4a7.9 7.9 0 0 0 2.8 6L3.5 22l5.2-2.7a12 12 0 0 0 4.3.7Z"/><path d="M8 11.5h.2m3.7 0h.2m3.7 0h.2"/></svg>Préparer un SMS</button><a href="tel:+33749072309" class="phone"><svg aria-hidden="true" class="i i-phone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.2c-.35-.88-1.09-1.25-2-.98L3.2 3.1C1.8 3.63 2 6.46 2.67 8.44a21 21 0 0 0 12.9 12.89c1.98.66 4.8.88 5.34-.55l.87-2.28c.27-.9-.1-1.65-.98-2l-4.1-1.73c-.67-.3-1.3-.13-1.85.4l-1.64 1.65A15 15 0 0 1 7.18 10.8l1.65-1.65c.53-.54.7-1.18.4-1.85Z"/></svg><span>07 49 07 23 09</span></a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="#accueil" class="brand" aria-label="VOLT, accueil"><img src="assets/logo-volt-horizontal.webp" width="1672" height="940" alt="VOLT"></a><p>Studio web indépendant à Lyon</p><a href="#accueil" class="owner">Haut de page</a></footer>
+  </div>
+  <dialog id="viewer" aria-labelledby="sample-name">
+    <div class="viewer-nav">
+      <div><small>Maquette</small><h2 id="sample-name"></h2></div>
+      <div class="switcher"><button aria-label="Vue ordinateur" aria-pressed="true" data-size="wide"><svg aria-hidden="true" class="i i-screen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8"/></svg></button><button aria-label="Vue mobile" aria-pressed="false" data-size="phone"><svg aria-hidden="true" class="i i-mobile" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 19h2"/></svg></button></div>
+      <button class="close" aria-label="Fermer la maquette" autofocus><svg aria-hidden="true" class="i i-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="frame"><iframe title="Aperçu de la maquette" sandbox></iframe></div>
+    <div class="viewer-bottom"><div class="browse"><button id="sample-prev" aria-label="Maquette précédente">Précédente</button><span id="position"></span><button id="sample-next" aria-label="Maquette suivante">Suivante</button></div><button data-contact class="btn primary">Un projet similaire ?</button></div>
+  </dialog>
+  <dialog id="brief" aria-labelledby="dialog-title">
+    <button class="close" aria-label="Fermer le contact"><svg aria-hidden="true" class="i i-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <div class="eyebrow">Contact</div>
+    <h2 id="dialog-title">Votre <em>projet.</em></h2>
+    <p>Appelez-moi au <a href="tel:+33749072309">07 49 07 23 09</a> ou préparez votre message ici.</p>
+    <label for="choice">Formule envisagée</label>
+    <select id="choice"><option value="">J’hésite encore</option><option value="Suivi">VOLT Suivi · 800 €</option><option value="À la demande">VOLT À la demande · 1 200 €</option><option value="Autonomie">VOLT Autonomie · 2 000 €</option></select>
+    <label for="idea">Que voulez-vous montrer à vos clients ?</label>
+    <textarea id="idea" rows="3" maxlength="650" placeholder="Je suis fleuriste à Lyon. J’aimerais que les couples puissent voir mes bouquets avant de demander un devis."></textarea>
+    <div class="actions"><a id="sms" class="btn primary" href="sms:+33749072309"><svg aria-hidden="true" class="i i-chat" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 20c5.1 0 9-3.8 9-8.6S17.65 3 12 3 2 6.6 2 11.4a7.9 7.9 0 0 0 2.8 6L3.5 22l5.2-2.7a12 12 0 0 0 4.3.7Z"/><path d="M8 11.5h.2m3.7 0h.2m3.7 0h.2"/></svg>Ouvrir mes SMS</a><button type="button" class="btn outline" id="copy"><svg aria-hidden="true" class="i i-copy" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>Copier</button></div>
+    <small role="status" id="feedback">Vous relisez et envoyez le message depuis votre téléphone.</small>
+    <textarea id="manual" hidden readonly aria-label="Message à copier manuellement"></textarea>
+  </dialog>
+</body></html>
+

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clair Atelier — Maquette VOLT</title>
+<style>@font-face{font-family:DM;src:url(../assets/DMSans_400Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(../assets/DMSans_700Bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Lora;src:url(../assets/Lora_400Regular_Italic.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Cormorant;src:url(../assets/CormorantGaramond_400Regular_Italic.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--base);font:16px/1.6 DM,Arial,sans-serif}
+.boutique{--base:#f9f0e2;--ink:#42180c;--accent:#953813;--radius:0;--font:700;--family:DM}
+.nettoyage{--base:#f6f7f2;--ink:#163931;--accent:#355a4d;--radius:60px;--font:400;--family:DM}
+.couture{--base:#f7f1e4;--ink:#102215;--accent:#59441d;--radius:2px;--font:italic 400;--family:Cormorant}
+header,footer,.services,.banner,.zone{padding:24px 6%}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header span:first-child{font:var(--font) 25px/1 var(--family),serif;letter-spacing:-.05em}
+.couture header span:first-child{font-size:32px}
+header span:last-child{font-size:14px}
+.banner{position:relative;display:grid;align-content:center;isolation:isolate;min-height:clamp(410px,51vw,690px);color:white}
+.banner:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#260e03a1,transparent 70%);z-index:-1}
+.banner img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;z-index:-2}
+h1,h2,h3,p{margin:0}
+h1,h2{font:var(--font) clamp(58px,8.35vw,135px)/.95 var(--family),Georgia,serif;letter-spacing:-.067em;text-wrap:balance;max-width:7em;margin:24px 0}
+h2{font-size:clamp(42px,5.5vw,82px);max-width:100%}
+h3{font-size:22px;letter-spacing:-.04em;margin-bottom:12px}
+.couture h3{font:italic 400 34px/1.15 Cormorant,Georgia,serif}
+p{max-width:46ch;text-wrap:pretty}
+small{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+a{display:block;width:fit-content;padding:14px 22px;background:var(--base);color:var(--ink);font-weight:bold;font-size:15px;text-decoration:none;margin-top:28px;border-radius:var(--radius)}
+a:hover{background:#ffdaa5}
+.services{padding-block:58px 70px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin-top:40px}
+article{border-top:1px solid;padding-top:22px}
+.zone{background:var(--ink);color:var(--base);padding-block:65px}
+.zone p{max-width:64ch}
+footer{font-size:14px}
+.nettoyage .banner{grid-template-columns:43% 1fr;color:var(--ink);align-items:center;gap:6%;padding-block:4% 6%;min-height:0}
+.nettoyage .banner img{position:static;aspect-ratio:1/1.13;border-radius:50% 50% 8px 8px;order:2}
+.nettoyage .banner:before{display:none}
+.nettoyage h1{font-size:clamp(45px,6.8vw,92px);line-height:1.04}
+.nettoyage a{background:var(--ink);color:var(--base)}
+.couture .banner:before{background:linear-gradient(90deg,#071005c9,transparent)}
+.couture .banner{color:#fff3d4}
+.couture h1{font-size:clamp(65px,9vw,140px)}
+@media(max-width:700px){
+ header span:first-child{font-size:19px}
+ header span:last-child{font-size:12px;text-align:right}
+ header{padding-block:18px}
+ .grid{grid-template-columns:1fr;gap:25px}
+ .banner{min-height:580px;align-content:end;padding-bottom:38px}
+ .banner img{object-position:69% 50%}
+ .banner:before,.couture .banner:before{background:linear-gradient(0deg,#0f0b06df,transparent 97%)}
+ .nettoyage .banner{display:flex;flex-direction:column;align-items:stretch;gap:28px;padding-block:12px 40px}
+ .nettoyage .banner img{order:0;aspect-ratio:1.45;border-radius:48% 48% 0 0}
+ .nettoyage h1{font-size:52px}
+ .services,.zone{padding-block:40px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style></head>
+<body class="nettoyage">
+<header><span>Clair Atelier</span><span>Lyon et environs</span></header>
+<main><section class="banner"><img src="../assets/nettoyage.webp" alt=""><div><small>Entretien intérieur</small><h1>La maison respire.</h1><p>Entretien régulier, grand nettoyage ou remise en état. Une intervention organisée autour de votre espace et de vos habitudes.</p><a href="#services">Découvrir les prestations</a></div></section>
+<section class="services" id="services"><h2>Nos interventions</h2><div class="grid"><article><h3>Logements</h3><p>Un entretien ponctuel ou régulier de vos pièces de vie.</p></article><article><h3>Bureaux</h3><p>Des espaces de travail soignés, des sols aux surfaces partagées.</p></article><article><h3>Emménagement</h3><p>Un nettoyage des pièces vides avant de poser vos cartons.</p></article></div></section>
+<section class="zone"><small>Lyon et environs</small><h2>Préparer votre devis</h2><p>Indiquez votre commune, la surface à nettoyer et la fréquence souhaitée. Pour un emménagement, pensez à préciser la date de remise des clés.</p></section></main>
+<footer>Maquette fictive VOLT · Coordonnées et prise de contact désactivées</footer></body></html>
