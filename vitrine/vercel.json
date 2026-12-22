@@ -3,7 +3,25 @@
   "headers": [
     {
       "source": "/assets/(.*).woff",
-      "headers": [{"key": "Access-Control-Allow-Origin", "value": "*"}]
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "volt-studio-lyon.vercel.app"
+        }
+      ],
+      "destination": "https://volt-studio-fr.vercel.app/:path*",
+      "permanent": true
     }
   ]
 }
