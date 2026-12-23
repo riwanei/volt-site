@@ -1,9 +1,7 @@
 /* A branching discharge over two moving cloud layers. No frame loop while idle. */
 (() => {
   'use strict';
-  const root = document.documentElement;
   const scene = document.querySelector('.landscape');
-  const control = document.querySelector('#weather-toggle');
   const canvas = scene.querySelector('.discharge');
   const impact = scene.querySelector('.impact');
   const ctx = canvas.getContext('2d');
@@ -16,7 +14,7 @@
   const W = 1881, H = 836;
   // Coordinates on the ridge, with the brightest strike reserved for the summit.
   const peaks = [[1366,490],[1225,577],[1508,553],[1591,571],[1418,530],[1309,535]];
-  let visible = false, running = false, ready = false, paused = media.matches;
+  let visible = false, running = false, ready = false;
   let stroke = null, glow = null, count = 0, previous = 0;
 
   // Midpoint displacement perpendicular to each segment, with finer deviations
@@ -147,8 +145,8 @@
   }
 
   function sync(){
-    const active = ready && visible && !paused && !document.hidden &&
-      !root.classList.contains('starting') && !document.querySelector('dialog[open]');
+    const active = ready && visible && !media.matches && !document.hidden &&
+      !document.querySelector('dialog[open]');
     if(active===running) return;
     running = active;
     scene.classList.toggle('blowing',running);
@@ -165,35 +163,16 @@
       strike();
     }
   }
-  function updateButton(){
-    const label = paused ? 'Animer l’orage' : 'Mettre l’orage en pause';
-    control.setAttribute('aria-label',label);
-    control.title = label;
-    control.classList.toggle('stopped',paused);
-  }
   function load(){
     if(ready) return;
     const clouds = new Image();
-    clouds.onload = () => {ready=true;control.hidden=false;sync()};
+    clouds.onload = () => {ready=true;sync()};
     clouds.src = 'assets/nuages.webp';
   }
-  control.addEventListener('click',()=>{
-    paused = !paused;
-    updateButton();
-    if(!ready) load();
-    sync();
-  });
-  media.addEventListener('change',()=>{
-    paused = media.matches;
-    if(paused) scene.hidden=true;
-    updateButton();
-    sync();
-  });
+  media.addEventListener('change',()=>{scene.hidden=media.matches;sync()});
   document.addEventListener('visibilitychange',sync);
   const changes = new MutationObserver(sync);
-  changes.observe(root,{attributes:true,attributeFilter:['class']});
   document.querySelectorAll('dialog').forEach(el=>changes.observe(el,{attributes:true,attributeFilter:['open']}));
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(scene.parentElement);
-  updateButton();
   load();
 })();

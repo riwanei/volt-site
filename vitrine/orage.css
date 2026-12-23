@@ -21,10 +21,6 @@
 .landscape:after{content:'';position:absolute;inset:0;background:linear-gradient(to right,#080707f2 4%,#0b0908df 31%,#100d0b94 49%,transparent 67%)}
 .discharge{position:absolute;left:45.72036%;top:0;width:61.66933%;height:88.51675%;mix-blend-mode:screen;opacity:0}
 .impact{opacity:0;mix-blend-mode:screen}
-.weather-actions{display:flex;align-items:center;gap:22px}
-#weather-toggle{width:42px;height:42px;border-radius:50%;border:1px solid #ffd477a1;color:var(--gold);background:#110d0980}
-#weather-toggle:hover{background:var(--gold);color:var(--ink)}
-#weather-toggle:not(.stopped) .start-weather,#weather-toggle.stopped .stop-weather{display:none}
 @media(min-width:651px){
   .storm:after{background:linear-gradient(180deg,#000a,transparent 23%,transparent 63%,#100d0b62 83%,#100d0b),linear-gradient(90deg,#0d0906ab,#170f0a75 43%,transparent 68%)}
 }
@@ -35,8 +31,6 @@
 }
 @media(max-width:650px){
   .landscape{--x:78%;--y:50%}
-  .weather-actions{gap:12px}
-  #weather-toggle{width:36px;height:36px}
   .wind{animation-duration:108s}
   .low-cloud .wind{animation-duration:62s}
 }
@@ -45,10 +39,4 @@
   .scroll:after{content:"Défiler";font-size:13px;margin-left:7px}
   .scroll .i{display:block}
 }
-/* Site-wide motion reduction stays on until the visitor explicitly presses play. */
-@media(prefers-reduced-motion:reduce){
-  .landscape .wind{animation:advect 94s linear infinite paused!important}
-  .landscape .low-cloud .wind{animation-duration:48s!important;animation-delay:-16s!important}
-  .landscape.blowing .wind{animation-play-state:running!important}
-}
-.hero-bottom #weather-toggle{transition:background-color .2s,color .2s}
+@media(prefers-reduced-motion:reduce){.landscape{display:none}}

@@ -61,6 +61,7 @@
   .viewer-nav small{font-size:13px}
 }
 
-.conduite-sample .visual{background:#112347;align-items:end;container-type:inline-size}
-.conduite-sample .visual:before{background:linear-gradient(180deg,#07183b15 38%,#07183bde)}
-.work.conduite-sample .visual strong{font:700 15cqw/1 DM,sans-serif;letter-spacing:-.07em;margin:0 0 8%;color:#e1ff9d}
+.nacre-sample .visual{background:#071711;align-items:end;justify-items:start;container-type:inline-size}
+.nacre-sample .visual img{object-position:70% 50%}
+.nacre-sample .visual:before{background:linear-gradient(155deg,transparent 33%,#00110c26 55%,#03110cdb)}
+.work.nacre-sample .visual strong{font:italic 400 21cqw/.98 Lora,Georgia,serif;letter-spacing:-.08em;margin:0 0 6% 6%;color:#fff3d4}

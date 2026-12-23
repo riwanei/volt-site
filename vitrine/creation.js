@@ -69,7 +69,7 @@
     },
     trame:{
       name:'TRAME',subject:'Villa contemporaine',sector:'Architecture',
-      mast:['◩','Atelier d’architecture','01 / Façade'],foot:['Villa Horizon','Maison individuelle','Parler du projet ↗'],
+      mast:['◩','Atelier d’architecture','01 / Façade'],foot:['Villa Horizon','Maison individuelle','Parler du projet'],
       colors:[['Calque','#252622','#f6f3e9'],['Bleu','#f2f7ff','#123f7b'],['Sable','#482718','#e8c094']],
       copy:[
         'Sur cette feuille, on voit la maison de face et les pièces vues du dessus. Je garde les deux dessins et je les présente séparément.',
@@ -165,7 +165,7 @@
     source.setAttribute('mask',cut(current==='match'?'feather':''));
     demo.querySelectorAll('.position').forEach(g=>g.setAttribute('transform',back?'translate(205 -190) scale(.8)':transform));
     q('.foreground use').setAttribute('clip-path',cut(model.front));
-    flip.textContent=back?'Voir l’avant ↻':'Voir l’arrière ↻';
+    flip.textContent=back?'Voir l’avant':'Voir l’arrière';
   }
   function select(key,link=false) {
     stop();

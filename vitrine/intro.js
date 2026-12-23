@@ -2,14 +2,14 @@
 (() => {
   'use strict';
   const get = s => document.querySelector(s);
-  const root = document.documentElement, intro = get('#intro'), canvas = get('#intro canvas');
-  const stage = get('#content'), skip = get('#skip'), replay = get('#replay');
+  const intro = get('#intro'), canvas = get('#intro canvas');
+  if(!canvas.getContext('2d'))return;
   const mark = get('.mark'), shine = get('.mark i'), ctx = canvas.getContext('2d');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = x => Math.min(1,Math.max(0,x));
   const ease = x => 1-(1-clamp(x))**3;
   const smooth = x => (x=clamp(x),x*x*(3-2*x));
-  let run = 0, safety, start, replaying, width, height, size, rays;
+  let run = 0, start, visible=false, width, height, size, rays;
   // A solid, concave lightning bolt. Offset each edge to make the bevel.
   const contour = [[-.045,-.95],[.565,-1.03],[.061,-.19],[.536,-.254],[-.46,1.075],[-.121,.101],[-.567,.19]];
   const normals = contour.map(([x,y],i) => {
@@ -134,16 +134,9 @@
     layer.style.cssText='transform:translateZ(-'+(i*1.4)+'px);background:hsl(37 93% '+(20+i*1.4)+'%)';
     mark.prepend(layer);
   }
-  function finish(){
-    cancelAnimationFrame(run);clearTimeout(safety);clearTimeout(window.introSafety);
-    window.removeEventListener('resize',resize);
-    root.classList.remove('starting');stage.inert=false;
-    if(replaying)replay.focus({preventScroll:true});
-  }
   function frame(now){
-    if(!start)start=now;
-    const t=now-start;
-    if(t>=2530){finish();return}
+    start ??= now;
+    const t=((now-start)%7900)*2530/7900;
     const reveal=ease((t-630)/835);
     const fade=smooth((t-2080)/450);
     ctx.clearRect(0,0,width,height);
@@ -163,18 +156,16 @@
     intro.style.opacity=1-fade;
     run=requestAnimationFrame(frame);
   }
-  function play(again){
-    if(!ctx){finish();return}
-    clearTimeout(window.introSafety);
-    root.classList.add('starting');stage.inert=true;replaying=again;
-    safety=setTimeout(finish,3600);start=null;intro.style.opacity='1';mark.style.opacity='0';
-    resize();window.addEventListener('resize',resize);
-    if(again)skip.focus({preventScroll:true});
-    run=requestAnimationFrame(frame);
+  // La cinématique tourne dans le décor sans recouvrir les commandes de la page.
+  function sync(){
+    const active=visible && !document.hidden && !reduced.matches && !document.querySelector('dialog[open]');
+    if(active && !run){resize();start=null;run=requestAnimationFrame(frame)}
+    if(!active && run){cancelAnimationFrame(run);run=0;intro.style.opacity='0'}
   }
-  skip.addEventListener('click',finish);
-  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('starting'))finish()});
-  reduced.addEventListener('change',()=>{if(reduced.matches && root.classList.contains('starting'))finish()});
-  replay.addEventListener('click',()=>play(true));
-  if(root.classList.contains('starting'))play(false);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(intro);
+  new ResizeObserver(()=>{if(run)resize()}).observe(intro);
+  reduced.addEventListener('change',sync);
+  document.addEventListener('visibilitychange',sync);
+  const changes=new MutationObserver(sync);
+  document.querySelectorAll('dialog').forEach(el=>changes.observe(el,{attributes:true,attributeFilter:['open']}));
 })();

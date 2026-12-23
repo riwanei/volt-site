@@ -19,11 +19,11 @@ img,svg{display:block}
 #bar.scrolled .bar-inner{height:74px}
 .brand{display:block;position:relative;width:clamp(140px,12.4vw,210px);aspect-ratio:3.85;overflow:hidden}
 .brand img{position:absolute;top:50%;transform:translateY(-47%);width:100%;height:auto}
-nav,.phone,.btn,.hero-bottom a,.hero-bottom button,.actions,.owner,.viewer-nav,.switcher,.viewer-bottom{display:flex;align-items:center;justify-content:center}
+nav,.phone,.btn,.hero-bottom a,.actions,.owner,.viewer-nav,.switcher,.viewer-bottom{display:flex;align-items:center;justify-content:center}
 nav{gap:clamp(24px,3vw,54px);font-size:15px}
 nav a{position:relative;display:block;padding:10px 0;color:#efeeea;text-shadow:0 1px 5px #0005}
 nav a:after{content:"";position:absolute;bottom:2px;width:56%;height:2px;left:22%;background:var(--gold);transform:scaleX(0);transition:transform .25s ease}
-nav a[aria-current],nav a:hover,.owner:hover,.hero-bottom a:hover,#replay:hover{color:var(--gold)}
+nav a[aria-current],nav a:hover,.owner:hover,.hero-bottom a:hover{color:var(--gold)}
 nav a[aria-current]:after,nav a:hover:after{transform:scaleX(1)}
 .phone{gap:10px;font-weight:700;font-size:15px;border-radius:32px;min-height:46px;padding:0 20px;letter-spacing:.015em;background:#100e09a6;color:var(--gold2);border:1px solid #f4d9a083;transition:background .25s,color .25s;justify-self:end}
 .phone:hover{background:var(--gold);color:#0b0a08}
@@ -54,14 +54,11 @@ h1 em{display:inline-block;font-size:.866em;line-height:1.17}
 .outline{border-color:#ffffff65;background:#25191070;backdrop-filter:blur(6px)}
 .outline:hover{border-color:var(--gold);color:var(--gold)}
 .hero-bottom{position:absolute;bottom:clamp(28px,5.2vh,64px);left:0;right:0;display:flex;align-items:center;justify-content:space-between}
-.hero-bottom a,.hero-bottom button{gap:13px;font-size:14px;letter-spacing:.01em;color:#e3e1dd;transition:color .2s}
+.hero-bottom a{gap:13px;font-size:14px;letter-spacing:.01em;color:#e3e1dd;transition:color .2s}
 .scroll .i{height:25px;width:25px;stroke-width:1.3;color:var(--gold)}
 .scroll path{animation:wheel 2.4s ease infinite}
 @keyframes wheel{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
-#replay span,.visual span{border-radius:100%;border:1px solid #ffffff62;display:grid;place-items:center;width:42px;height:42px;background:#1116;backdrop-filter:blur(10px)}
-#replay span{border-color:#ffd477a1;color:var(--gold)}
-#replay svg{width:17px;margin-left:2px}
-#replay:hover span{background:var(--gold);color:#161209}
+.visual span{border-radius:100%;border:1px solid #ffffff62;display:grid;place-items:center;width:42px;height:42px;background:#1116;backdrop-filter:blur(10px)}
 .block{padding-block:clamp(84px,8.5vw,154px)}
 .ruled{border-block:1px solid var(--line);background:#19130f}
 h2{font-size:clamp(44px,4.8vw,82px);margin-top:24px;line-height:1.13}
@@ -112,7 +109,7 @@ footer{display:flex;align-items:center;gap:24px;padding:38px 0;color:#bbb;font-s
 footer .brand{width:125px}
 .owner{margin-left:auto;gap:8px}
 .owner svg{width:16px}
-html:has(dialog[open]),html.starting{overflow:hidden}
+html:has(dialog[open]){overflow:hidden}
 dialog{background:#19130f;color:var(--text);border:1px solid #ffffff30;border-radius:22px;padding:0;overscroll-behavior:contain}
 dialog::backdrop{background:#000b;backdrop-filter:blur(9px)}
 .close,.switcher button,#menu{border:1px solid var(--line);width:42px;height:42px;border-radius:50%;align-items:center;justify-content:center}
@@ -190,8 +187,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(9px)}
   .hero .actions{flex-wrap:nowrap}.hero .btn{letter-spacing:-.03em}
   .hero .btn{padding:0 16px;flex:auto;gap:6px;min-height:51px;white-space:nowrap;font-size:14px}
   .hero-bottom{bottom:calc(22px + env(safe-area-inset-bottom))}
-  .hero-bottom a,.hero-bottom button{font-size:13px;gap:8px}
-  #replay span{width:35px;height:35px}
+  .hero-bottom a{font-size:13px;gap:8px}
   .scroll .i{height:21px;width:21px}
   .block{padding-block:72px}
   h2{font-size:clamp(38px,10.2vw,58px);margin-top:17px}
@@ -220,7 +216,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(9px)}
   .hero .btn{font-size:13px;padding:0 11px}
   .hero .btn svg{width:17px}
   #brief .actions{display:grid}
-  .hero-bottom a,.hero-bottom button{font-size:12px}
+  .hero-bottom a{font-size:12px}
 }
 @media(max-width:335px){.hero .btn svg{display:none}.hero .btn{padding-inline:7px}.hero .actions{gap:7px}.scroll .i{display:none}}
 @media(max-height:540px) and (orientation:landscape){
@@ -228,17 +224,15 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(9px)}
  h1{font-size:54px}.copy p{font-size:16px}.actions{margin-top:20px}
  .hero-bottom{bottom:16px}
 }
-#intro{display:none;position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at center,#201809 0,#0a0907 40%,#030303 84%);overflow:hidden}
-.starting #intro{display:block;animation:safety 4.3s linear both}
-@keyframes safety{0%,97%{visibility:visible}100%{visibility:hidden}}
+#intro{position:absolute;pointer-events:none;right:0;top:15%;width:46%;height:68%;opacity:0;overflow:hidden;mask-image:radial-gradient(ellipse,#000 48%,transparent 73%)}
+@media(max-width:650px){#intro{top:var(--bar);width:100%;height:clamp(204px,31svh,360px)}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
 #intro canvas,.depth{position:absolute;inset:0;width:100%;height:100%}
 .depth{perspective:1050px;display:grid;place-items:center;pointer-events:none}
-.mark{width:min(84vw,97vh,940px);position:relative;transform-style:preserve-3d;opacity:0}
+.mark{width:min(92%,70vh,780px);position:relative;transform-style:preserve-3d;opacity:0}
 .mark img{width:100%;height:auto;transform:translateZ(.2px)}
 .mark b,.mark i{position:absolute;inset:0;background:#955109;mask:url(assets/logo-volt-horizontal.webp) center/100% no-repeat;-webkit-mask:url(assets/logo-volt-horizontal.webp) center/100% no-repeat}
 .mark i{background:linear-gradient(108deg,transparent 43%,#fffff6d6 50%,transparent 56%) 100% center/250% 100% no-repeat;transform:translateZ(1px)}
-#skip{position:absolute;bottom:max(28px,5vh);right:var(--gutter);display:flex;align-items:center;gap:10px;font-size:14px;border:1px solid #ffffff40;border-radius:30px;padding:10px 16px;color:#ffeed2}
-#skip svg{width:16px}
 @media(prefers-reduced-motion:reduce){*,*:after,*:before{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 
