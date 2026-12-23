@@ -17,8 +17,8 @@ img,svg{display:block}
 .bar-inner{height:var(--bar);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;transition:height .3s}
 #bar.scrolled,#bar.open{background:#100d0bef;border-color:#ffffff18;backdrop-filter:blur(16px)}
 #bar.scrolled .bar-inner{height:74px}
-.brand{display:block;position:relative;width:clamp(140px,12.4vw,210px);aspect-ratio:3.85;overflow:hidden}
-.brand img{position:absolute;top:50%;transform:translateY(-47%);width:100%;height:auto}
+.brand{display:block;position:relative;width:clamp(140px,12.4vw,210px);aspect-ratio:995/168;padding:8px 0;box-sizing:content-box}
+.brand img{display:block;width:100%;height:auto}
 nav,.phone,.btn,.hero-bottom a,.actions,.owner,.viewer-nav,.switcher,.viewer-bottom{display:flex;align-items:center;justify-content:center}
 nav{gap:clamp(24px,3vw,54px);font-size:15px}
 nav a{position:relative;display:block;padding:10px 0;color:#efeeea;text-shadow:0 1px 5px #0005}
@@ -224,15 +224,16 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(9px)}
  h1{font-size:54px}.copy p{font-size:16px}.actions{margin-top:20px}
  .hero-bottom{bottom:16px}
 }
-#intro{position:absolute;pointer-events:none;right:0;top:15%;width:46%;height:68%;opacity:0;overflow:hidden;mask-image:radial-gradient(ellipse,#000 48%,transparent 73%)}
-@media(max-width:650px){#intro{top:var(--bar);width:100%;height:clamp(204px,31svh,360px)}}
-@media(prefers-reduced-motion:reduce){#intro{display:none}}
-#intro canvas,.depth{position:absolute;inset:0;width:100%;height:100%}
-.depth{perspective:1050px;display:grid;place-items:center;pointer-events:none}
-.mark{width:min(92%,70vh,780px);position:relative;transform-style:preserve-3d;opacity:0}
-.mark img{width:100%;height:auto;transform:translateZ(.2px)}
-.mark b,.mark i{position:absolute;inset:0;background:#955109;mask:url(assets/logo-volt-horizontal.webp) center/100% no-repeat;-webkit-mask:url(assets/logo-volt-horizontal.webp) center/100% no-repeat}
-.mark i{background:linear-gradient(108deg,transparent 43%,#fffff6d6 50%,transparent 56%) 100% center/250% 100% no-repeat;transform:translateZ(1px)}
+/* La signature animée reste intégrée au ciel. La navigation reste disponible. */
+#intro{position:absolute;pointer-events:none;right:0;top:15%;width:46%;height:68%;display:grid;place-items:center;overflow:hidden;mask-image:radial-gradient(ellipse,#000 29%,transparent 71%);-webkit-mask-image:radial-gradient(ellipse,#000 29%,transparent 71%)}
+#intro video,#intro .volt-fallback{position:absolute;display:block;left:50%;top:50%;transform:translate(-50%,-50%);height:auto}
+#intro video{width:148%;max-width:none;opacity:0;mask-image:linear-gradient(transparent,#000 17% 83%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 17% 83%,transparent)}
+#intro .volt-fallback{width:33.4%;filter:drop-shadow(0 3px 15px #100d0b90)}
+#intro.playing .volt-fallback{visibility:hidden}
+#intro.playing video{animation:signature-cycle 7.9s linear infinite}
+@keyframes signature-cycle{0%,100%{opacity:0}4%,34%{opacity:1}50%{opacity:0}51%,99%{opacity:0}}
+@media(max-width:650px){#intro{top:var(--bar);width:100%;height:clamp(204px,31svh,360px)}#intro video{width:min(145%,680px)}#intro .volt-fallback{width:min(32.7%,154px)}}
+@media(prefers-reduced-motion:reduce){#intro video{display:none}#intro .volt-fallback{visibility:visible!important}}
 @media(prefers-reduced-motion:reduce){*,*:after,*:before{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 

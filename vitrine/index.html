@@ -17,16 +17,16 @@
   <meta property="og:url" content="https://volt-studio-fr.vercel.app/">
   <title>VOLT — Sites vitrines pour les commerces partout en France</title>
   <meta name="description" content="VOLT crée des sites vitrines pour les commerces, artisans et indépendants partout en France. Comparez une page sur modèle à 800 € et une création sur mesure à partir de 1 200 €.">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/logo-volt-horizontal.webp" as="image">
+  <link rel="icon" href="assets/favicon.svg?v=26" type="image/svg+xml">
+  <link rel="preload" href="assets/volt-signature.svg" as="image">
   <link rel="preload" href="assets/foudre.webp" as="image">
-  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="studio.css?v=26">
   <link rel="stylesheet" href="creation.css">
   <link rel="stylesheet" href="galerie.css">
   <link rel="stylesheet" href="projets.css">
   <link rel="stylesheet" href="orage.css">
   <script defer src="orage.js"></script>
-  <script defer src="intro.js"></script>
+  <script defer src="intro.js?v=26"></script>
   <script defer src="studio.js"></script>
   <script defer src="creation.js"></script>
 </head>
@@ -35,7 +35,7 @@
   <div id="content">
   <header id="bar">
     <div class="wrap bar-inner">
-      <a href="#accueil" class="brand" aria-label="VOLT, accueil"><img src="assets/logo-volt-horizontal.webp" width="1672" height="940" alt="VOLT"></a>
+      <a href="#accueil" class="brand" aria-label="VOLT, accueil"><img src="assets/volt-signature.svg" width="995" height="168" alt="VOLT"></a>
       <nav id="links" aria-label="Menu principal">
         <a href="#accueil" aria-current="location">Accueil</a>
         <a href="#projets">Maquettes</a>
@@ -61,10 +61,10 @@
           <div class="impact"></div>
         </div>
       </div>
-  <div id="intro" aria-hidden="true">
-    <canvas aria-hidden="true"></canvas>
-    <div class="depth" aria-hidden="true"><div class="mark"><img width="1672" height="940" alt="" src="assets/logo-volt-horizontal.webp"><i></i></div></div>
-  </div>
+      <div id="intro" aria-hidden="true">
+        <img class="volt-fallback" src="assets/volt-monogramme.svg" alt="" width="820" height="782">
+        <video muted playsinline disablepictureinpicture disableremoteplayback preload="none" data-src="assets/volt-accueil.mp4"></video>
+      </div>
       <div class="wrap hero-inside">
         <div class="copy">
           <div class="eyebrow">Studio web indépendant <i></i> France</div>
@@ -404,7 +404,7 @@
       </div>
     </section>
   </main>
-  <footer class="wrap"><a href="#accueil" class="brand" aria-label="VOLT, accueil"><img src="assets/logo-volt-horizontal.webp" width="1672" height="940" alt="VOLT"></a><p>Studio web indépendant · France</p><a href="#accueil" class="owner">Haut de page</a></footer>
+  <footer class="wrap"><a href="#accueil" class="brand" aria-label="VOLT, accueil"><img src="assets/volt-signature.svg" width="995" height="168" alt="VOLT"></a><p>Studio web indépendant · France</p><a href="#accueil" class="owner">Haut de page</a></footer>
   </div>
   <dialog id="viewer" aria-labelledby="sample-name">
     <div class="viewer-nav">
