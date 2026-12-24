@@ -16,18 +16,18 @@
   <link rel="canonical" href="https://volt-studio-fr.vercel.app/">
   <meta property="og:url" content="https://volt-studio-fr.vercel.app/">
   <title>VOLT — Sites vitrines pour les commerces partout en France</title>
-  <meta name="description" content="VOLT crée des sites vitrines pour les commerces, artisans et indépendants partout en France. Comparez une page sur modèle à 800 € et une création sur mesure à partir de 1 200 €.">
+  <meta name="description" content="VOLT crée votre site vitrine pour 150 €. Suivi obligatoire à 50 €/mois sur 12 mois, soit 750 € la première année hors options. Ensuite, 50 €/mois résiliable chaque mois.">
   <link rel="icon" href="assets/favicon.svg?v=26" type="image/svg+xml">
   <link rel="preload" href="assets/volt-signature.svg" as="image">
   <link rel="preload" href="assets/foudre.webp" as="image">
-  <link rel="stylesheet" href="studio.css?v=26">
+  <link rel="stylesheet" href="studio.css?v=27">
   <link rel="stylesheet" href="creation.css">
   <link rel="stylesheet" href="galerie.css">
   <link rel="stylesheet" href="projets.css">
   <link rel="stylesheet" href="orage.css">
   <script defer src="orage.js"></script>
   <script defer src="intro.js?v=26"></script>
-  <script defer src="studio.js"></script>
+  <script defer src="studio.js?v=27"></script>
   <script defer src="creation.js"></script>
 </head>
 <body>
@@ -40,7 +40,7 @@
         <a href="#accueil" aria-current="location">Accueil</a>
         <a href="#projets">Maquettes</a>
         <a href="#methode">Méthode</a>
-        <a href="#offres">Offres</a>
+        <a href="#offres">Tarifs</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -326,75 +326,51 @@
     <dialog id="presentation" aria-label="Présentation des maquettes">
       <button class="close" aria-label="Fermer la présentation" autofocus><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
     </dialog>
-    <section id="offres" class="block ruled">
-      <div class="wrap">
-        <div class="eyebrow">Offres et tarifs</div>
-        <h2>Sur modèle ou <em>sur mesure ?</em></h2>
-        <p class="lead">Dans les trois cas, je réalise votre page et je vous remets vos fichiers et vos accès.</p>
-        <details class="compare">
-          <summary>Que changent les 400 € de différence ?<i></i></summary>
-          <div class="compare-grid">
-            <figure>
-              <div class="poster" role="img" aria-label="Flora sur modèle, avec le texte à gauche et une photo de pavots à droite.">
-                <div class="paper simple" aria-hidden="true">
-                  <div class="mast"><b>✳</b><span>Maison florale</span><span>Lyon, France</span></div>
-                  <div class="simple-copy"><strong>Flora</strong><span>Bouquets de saison<br>et décors de mariage</span><div class="signature"><b>Demander un devis</b></div></div>
-                  <div class="still"><img src="assets/pavots.webp" loading="lazy" alt=""></div>
-                </div>
-              </div>
-              <figcaption><strong>Sur modèle · 800 €</strong>Je garde la structure du modèle. Pour Flora, je remplace la photo, les textes et les couleurs. Le titre reste à gauche, les fleurs à droite.</figcaption>
-            </figure>
-            <figure data-step="5">
-          <div class="poster" role="img" aria-label="Maquette fictive de la maison florale Flora. Deux pavots s’entrelacent avec les lettres du nom.">
-            <div class="paper" aria-hidden="true">
-              <img src="assets/pavots.webp" class="petals" alt="" loading="lazy">
-              <div class="flora">FLORA</div>
-              <img src="assets/pavots.webp" class="petals above" alt="" loading="lazy">
-              <div class="flora letter-front">FLORA</div>
-              <div class="imprint">
-                <div class="mast"><b>✳</b><span>Maison florale</span><span>Lyon, France</span></div>
-                <div class="signature"><span>Bouquets de saison<br><i>et décors de mariage</i></span><b>Demander un devis</b></div>
+    <section id="offres" class="block ruled" aria-labelledby="titre-offre">
+      <div class="wrap quote-layout">
+        <div>
+          <div class="eyebrow">Création de site vitrine</div>
+          <h2 id="titre-offre">Votre site <em>à la carte.</em></h2>
+          <p class="scope">Je crée une page qui présente votre activité, vos prestations et votre zone d’intervention. Vos clients peuvent vous joindre directement depuis leur téléphone.</p>
+          <p class="base-cost"><strong>150 €</strong> à la création <span>+</span> <strong>50 €</strong> par mois</p>
+          <p class="commitment"><b>750 € la première année hors options, avec 12 mois d’engagement obligatoire.</b> Dès le 13ᵉ mois, l’abonnement continue à 50 €/mois et devient résiliable chaque mois.</p>
+          <p class="covered">La création comprend l’adaptation au mobile, une série de corrections, l’aide à la mise en ligne et la remise de vos fichiers et accès.</p>
+          <p class="covered">Le suivi couvre un lot de petites modifications par mois, limité à 30 minutes, échanges et publication compris, sans report.</p>
+          <fieldset id="charte">
+            <legend>Charte des options</legend>
+            <p id="one-off">Chaque option ajoute 25 à 40 € au prix de création. Le devis précise le contenu et le montant de chaque ajout. L’abonnement reste à 50 €/mois.</p>
+            <div class="extra">
+              <label for="quantity">Nombre d’options</label>
+              <div class="counter">
+                <button type="button" aria-label="Retirer une option" id="minus" disabled>−</button>
+                <input type="number" id="quantity" min="0" step="1" value="0" inputmode="numeric" aria-describedby="one-off" required>
+                <button type="button" aria-label="Ajouter une option" id="plus">+</button>
               </div>
             </div>
-          </div>
-
-              <figcaption><strong>Sur mesure · 1 200 €</strong>Je dessine la page autour du travail de la fleuriste. Ici, les pétales passent entre les lettres et la demande de devis accompagne les bouquets de mariage.</figcaption>
-            </figure>
-          </div>
-          <p>Flora est un exemple fictif. La différence de prix vient du travail de conception. Le suivi mensuel reste facultatif.</p>
-        </details>
-        <div class="offers">
-          <article>
-            <div class="prism" aria-hidden="true"><div class="slabs"><i></i><i></i><i></i><i><svg viewBox="0 0 48 48" fill="currentColor"><path d="M29 2 7 28h14l-2 18 22-27H26z"/></svg></i></div></div>
-            <h3><span>VOLT</span> Suivi</h3>
-            <p>Une page simple sur modèle, avec vos couleurs, vos photos et vos textes.</p>
-            <div class="price">800 € <small>la création</small></div>
-            <div class="detail"><b>50 € par mois en option</b><p>Regroupez vos petites modifications en une demande par mois. Je vous réserve 30 min maximum, échanges et publication compris, sans report.</p></div>
-            <button class="btn outline" data-contact="Suivi" aria-label="Partir d’un modèle avec VOLT Suivi">Partir d’un modèle</button>
-          </article>
-          <article>
-            <div class="prism" aria-hidden="true"><div class="slabs"><i></i><i></i><i></i><i><svg viewBox="0 0 48 48" fill="currentColor"><path d="M6 4 19 43l6-14 12 13 6-6-13-12 13-6Z"/></svg></i></div></div>
-            <h3><span>VOLT</span> À la demande</h3>
-            <p>Une page sur mesure. Je dessine la mise en page et j’organise vos contenus avec vous.</p>
-            <div class="price">1 200 € <small>la création</small></div>
-            <div class="detail"><b>Interventions sur devis</b><p>Une prestation à ajouter dans six mois ? Vous me dites ce qui change. Je vous envoie un devis et je commence après votre accord.</p></div>
-            <button class="btn outline" data-contact="À la demande" aria-label="Créer ma page sur mesure avec VOLT À la demande">Créer ma page sur mesure</button>
-          </article>
-          <article>
-            <div class="prism" aria-hidden="true"><div class="slabs"><i></i><i></i><i></i><i><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 0C27 18 30 21 48 24 30 27 27 30 24 48 21 30 18 27 0 24 18 21 21 18 24 0Z"/></svg></i></div></div>
-            <h3><span>VOLT</span> Autonomie</h3>
-            <p>Une page sur mesure et deux heures en tête-à-tête pour apprendre à la modifier.</p>
-            <div class="price">2 000 € <small>en une fois</small></div>
-            <div class="detail"><b>2 h de formation individuelle</b><p>On travaille sur votre site. Vous gardez un guide personnalisé et des tutoriels vidéo. Je réponds à vos questions pendant 30 jours après la livraison.</p></div>
-            <button class="btn outline" data-contact="Autonomie" aria-label="Apprendre à gérer mon site avec VOLT Autonomie">Apprendre à gérer mon site</button>
-          </article>
+          </fieldset>
         </div>
-        <p class="fine">Prix hors TVA éventuelle. Nom de domaine et hébergement facturés séparément par les fournisseurs, à votre charge. Toute nouvelle page ou fonctionnalité fait l’objet d’un devis.</p>
+        <aside class="estimate" aria-labelledby="estimate-name">
+          <div class="estimate-head"><h3 id="estimate-name">Votre estimation</h3><span aria-hidden="true"></span></div>
+          <dl>
+            <div><dt>Création du site</dt><dd id="base-price" data-price="150">150 €</dd></div>
+            <div><dt id="extra-count">Options</dt><dd id="extra-price">0 €</dd></div>
+            <div class="subtotal"><dt>Création avec options</dt><dd id="initial-price">150 €</dd></div>
+            <div><dt>Abonnement obligatoire<small>50 € × 12 mois</small></dt><dd id="service-price" data-fee="50" data-months="12">600 €</dd></div>
+          </dl>
+          <div class="total" aria-live="polite" aria-atomic="true">Budget estimé sur 12 mois <strong id="year-price">750 €</strong></div>
+          <p class="terms">Après 12 mois, 50 €/mois, résiliable chaque mois.<br>Hors TVA éventuelle. Domaine et hébergement à votre charge, facturés séparément.</p>
+          <button type="button" class="btn" data-contact="creation">Demander un devis</button>
+          <button type="button" id="clear-extras" disabled>Retirer les options</button>
+        </aside>
+        <noscript>Le calcul interactif nécessite JavaScript. Ajoutez le prix de chaque option choisie aux 750 € de la première année.</noscript>
       </div>
     </section>
     <section id="faq" class="wrap block">
       <div><div class="eyebrow">FAQ</div><h2>Vos <em>questions.</em></h2></div>
-      <div class="questions"><details><summary>Que contient ma page vitrine ?<i></i></summary><p>Votre activité, jusqu’à six prestations, votre zone d’intervention et vos coordonnées. Un bouton permet aux visiteurs de préparer une demande par e-mail. La page s’adapte aux écrans mobiles. J’intègre aussi les mentions légales que vous me fournissez.</p></details><details><summary>Comment démarre le projet ?<i></i></summary><p>Racontez-moi un appel récent. Qu’est-ce que la personne voulait savoir avant de se déplacer ou de demander un devis ? On part de là pour choisir les informations à mettre en avant. Vous me confiez ensuite votre logo, vos photos, vos textes et vos coordonnées. Je vous montre la page et vous regroupez vos retours pour la série de corrections incluse.</p></details><details><summary>Quel délai prévoir ?<i></i></summary><p>Dès que j’ai vos contenus et le règlement de départ, je vise trois jours ouvrés pour vous montrer une première version. Je précise les dates dans votre devis.</p></details><details><summary>Puis-je garder mon nom de domaine ?<i></i></summary><p>Oui. Vous gardez vos comptes de domaine et d’hébergement à votre nom. Je vous aide à publier la page sur votre hébergement après vérification de sa compatibilité. Si un achat est nécessaire, vous en validez le coût au préalable.</p></details><details><summary>Est-ce que je peux payer 800 € sans abonnement ?<i></i></summary><p>Oui. À 800 €, je pars d’un modèle existant dont je conserve la structure. Vous pouvez me confier les petites mises à jour pour 50 € par mois si vous le souhaitez. Avec la formule À la demande, je conçois une mise en page sur mesure dès le départ.</p></details><details><summary>Que couvrent les 30 jours d’assistance ?<i></i></summary><p>Avec Autonomie, vous pouvez me poser vos questions pendant les 30 jours qui suivent la livraison. Par exemple, je vous aide à retrouver la bonne photo à remplacer ou à restaurer une sauvegarde. Si vous souhaitez ajouter une page ou une fonctionnalité, je vous prépare un devis.</p></details><details><summary>Puis-je modifier ma page moi-même ?<i></i></summary><p>Oui, quelle que soit la formule. Avec Autonomie, on prend deux heures pour le faire ensemble. Vous sauvegardez votre page, changez un texte ou une photo, puis testez la publication et le retour en arrière. Vous repartez avec votre guide personnalisé et des tutoriels vidéo adaptés à votre site.</p></details></div>
+      <div class="questions"><details><summary>Que contient ma page vitrine ?<i></i></summary><p>Votre activité, jusqu’à six prestations, votre zone d’intervention et vos coordonnées. Un bouton permet aux visiteurs de préparer une demande par e-mail. La page s’adapte aux écrans mobiles. J’intègre aussi les mentions légales que vous me fournissez.</p></details><details><summary>Comment démarre le projet ?<i></i></summary><p>Racontez-moi un appel récent. Qu’est-ce que la personne voulait savoir avant de se déplacer ou de demander un devis ? On part de là pour choisir les informations à mettre en avant. Vous me confiez ensuite votre logo, vos photos, vos textes et vos coordonnées. Je vous montre la page et vous regroupez vos retours pour la série de corrections incluse.</p></details><details><summary>Quel délai prévoir ?<i></i></summary><p>Dès que j’ai vos contenus et le règlement de départ, je vise trois jours ouvrés pour vous montrer une première version. Je précise les dates dans votre devis.</p></details><details><summary>Puis-je garder mon nom de domaine ?<i></i></summary><p>Oui. Vous gardez vos comptes de domaine et d’hébergement à votre nom. Je vous aide à publier la page sur votre hébergement après vérification de sa compatibilité. Si un achat est nécessaire, vous en validez le coût au préalable.</p></details><details><summary>Quel budget prévoir la première année ?<i></i></summary><p>La création du site coûte 150 €. L’abonnement est obligatoire pendant 12 mois à 50 €/mois, soit 750 € la première année avec la création, hors options. Avec deux options, comptez entre 800 et 830 € au total, hors TVA éventuelle, domaine et hébergement.</p></details>
+        <details><summary>Que puis-je modifier chaque mois ?<i></i></summary><p>Vous pouvez par exemple changer les horaires, un tarif ou une photo. Regroupez vos demandes en un seul lot par mois. Je réserve 30 minutes, échanges et publication compris, sans report. Pour un ajout plus important, je vous propose un devis.</p></details>
+        <details><summary>Les options sont-elles facturées tous les mois ?<i></i></summary><p>Non. Vous ne payez chaque option choisie qu’une fois. Elle ne modifie pas le tarif mensuel du suivi. Le simulateur prépare une demande de devis sans engagement.</p></details>
+        <details><summary>Que se passe-t-il après un an ?<i></i></summary><p>À partir du 13ᵉ mois, l’abonnement continue à 50 €/mois. Vous pouvez alors le résilier chaque mois. Vous conservez les fichiers livrés et les accès à vos comptes.</p></details></div>
     </section>
     <section id="contact" class="block ruled">
       <div class="wrap">
@@ -420,8 +396,8 @@
     <div class="eyebrow">Contact</div>
     <h2 id="dialog-title">Votre <em>projet.</em></h2>
     <p>Appelez-moi au <a href="tel:+33749072309">07 49 07 23 09</a> ou préparez votre message ici.</p>
-    <label for="choice">Formule envisagée</label>
-    <select id="choice"><option value="">J’hésite encore</option><option value="Suivi">VOLT Suivi · 800 €</option><option value="À la demande">VOLT À la demande · 1 200 €</option><option value="Autonomie">VOLT Autonomie · 2 000 €</option></select>
+    <p id="estimate-brief"></p>
+    <button id="edit-options" type="button">Modifier mes options</button>
     <label for="idea">Que voulez-vous montrer à vos clients ?</label>
     <textarea id="idea" rows="3" maxlength="650" placeholder="Je suis fleuriste. J’aimerais que les couples puissent voir mes bouquets avant de demander un devis."></textarea>
     <div class="actions"><a id="sms" class="btn primary" href="sms:+33749072309"><svg aria-hidden="true" class="i i-chat" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 20c5.1 0 9-3.8 9-8.6S17.65 3 12 3 2 6.6 2 11.4a7.9 7.9 0 0 0 2.8 6L3.5 22l5.2-2.7a12 12 0 0 0 4.3.7Z"/><path d="M8 11.5h.2m3.7 0h.2m3.7 0h.2"/></svg>Ouvrir mes SMS</a><button type="button" class="btn outline" id="copy"><svg aria-hidden="true" class="i i-copy" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>Copier</button></div>

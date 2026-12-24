@@ -237,3 +237,53 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(9px)}
 @media(prefers-reduced-motion:reduce){*,*:after,*:before{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 
+
+/* Création et charte des options */
+.quote-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(345px,1fr);align-items:start;gap:clamp(35px,6.6vw,112px)}
+#offres .scope{margin-top:20px;max-width:60ch;color:var(--grey);font-size:clamp(16px,1.3vw,19px)}
+.base-cost{display:flex;align-items:baseline;gap:0 7px;flex-wrap:wrap;margin:18px 0 10px}
+.base-cost strong{font-size:clamp(26px,2.2vw,40px);letter-spacing:-.05em;color:var(--gold);line-height:1.35;white-space:nowrap}
+.base-cost span{margin-inline:4px;color:var(--gold)}
+.covered,#one-off,.extra-copy small{color:var(--grey);font-size:15px;line-height:1.5}
+#charte{min-width:0;margin:32px 0 0;padding:0;border:0}
+#charte legend{padding:0;font-size:clamp(23px,2vw,32px);font-weight:bold;letter-spacing:-.04em}
+#one-off{margin:2px 0 16px}
+.commitment{margin-bottom:14px;color:var(--gold2)}
+.covered+.covered{margin-top:9px}
+.extra{display:flex;align-items:center;justify-content:space-between;gap:14px;border-block:1px solid var(--line);padding:16px 0;flex-wrap:wrap}
+.counter{display:flex;align-items:center;border:1px solid #f4d9a070;border-radius:26px}
+.counter button{width:46px;height:46px;font-size:24px;color:var(--gold);line-height:1}
+.counter button:disabled{opacity:.35;cursor:default}
+.counter input{appearance:textfield;-moz-appearance:textfield;width:54px;border:0;text-align:center;background:transparent;color:inherit;font:700 19px DM,sans-serif}
+.counter input::-webkit-inner-spin-button,.counter input::-webkit-outer-spin-button{appearance:none;margin:0}
+.estimate dd{text-align:right;margin-left:auto!important}
+.estimate dl div{flex-wrap:wrap}
+.estimate dd:only-child{margin-left:auto}
+.estimate .total strong.range{font-size:clamp(29px,3vw,53px);margin-top:8px;line-height:1.26}
+.estimate{color-scheme:light;position:sticky;top:90px;background:#f8eedc;color:#211912;padding:clamp(24px,3vw,54px);border-radius:20px;box-shadow:0 24px 70px #10090545;font-variant-numeric:tabular-nums}
+.estimate-head{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #49311945;padding-bottom:22px}
+.estimate-head h3{line-height:1.2;font-size:clamp(23px,2vw,32px);letter-spacing:-.05em}
+.estimate-head span{width:42px;height:30px;background:url(assets/favicon.svg) right center/contain no-repeat;flex:none}
+.estimate dl{margin:22px 0}
+.estimate dl div{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin:12px 0}
+.estimate dd{margin:0;white-space:nowrap;font-weight:bold}
+.estimate .subtotal{border-top:1px dashed #49311960;padding-top:14px;font-weight:bold}
+.estimate dt small{display:block;font-size:14px;color:#665340}
+.estimate .total{border-top:1px solid #49311945;padding-top:20px;font-weight:bold}
+.estimate .total strong{display:block;font-size:clamp(52px,5.5vw,86px);letter-spacing:-.06em;line-height:1.2}
+.estimate .terms{font-size:14px;line-height:1.45;margin:10px 0 22px;color:#594734}
+.estimate .btn{width:100%;background:#160f09;color:#fff4db;min-height:54px;padding-inline:12px}
+.estimate .btn:hover{background:#52371b}
+.estimate :focus-visible{outline-color:#522f14}
+#clear-extras{display:block;margin:14px auto -4px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#clear-extras:disabled{opacity:.55;text-decoration:none;cursor:default}
+#brief #estimate-brief{color:var(--gold2);font-size:15px;line-height:1.45;border-left:2px solid var(--gold);padding-left:14px;white-space:pre-line}
+#brief #edit-options{font-size:14px;text-decoration:underline;text-underline-offset:4px;margin-bottom:8px}
+@media(max-width:850px){.quote-layout{grid-template-columns:minmax(0,1fr);gap:30px}.estimate{position:static}}
+@media(max-height:840px){.estimate{position:static}}
+@media(max-width:480px){.estimate{padding:22px 18px;font-size:15px}.estimate .btn{font-size:15px}.base-cost{display:block}.base-cost span{display:block;font-size:0}.base-cost strong{margin-right:3px}.counter{margin-left:auto}}
+@media(min-width:851px) and (max-width:1000px){
+  #bar .bar-inner{grid-template-columns:auto 1fr auto;gap:12px}
+  #bar nav{gap:clamp(12px,1.8vw,18px);font-size:14px}
+  #bar .phone{white-space:nowrap;letter-spacing:0;padding-inline:12px;font-size:14px;gap:7px}
+}

@@ -1,6 +1,6 @@
 # VOLT · Studio web indépendant
 
-Site vitrine du studio VOLT. Le visiteur peut explorer dix maquettes, suivre les étapes d’une création et comparer les trois offres.
+Site vitrine du studio VOLT. Le visiteur peut explorer dix maquettes, suivre les étapes d’une création et estimer son budget.
 
 [Tester Nacre dans la galerie VOLT](https://volt-studio-fr.vercel.app/?maquette=nacre#projets)
 
@@ -9,7 +9,7 @@ Site vitrine du studio VOLT. Le visiteur peut explorer dix maquettes, suivre les
 - Sur l’accueil, observer le logo et l’orage en boucle sans interruption de la navigation.
 - Dans « Maquettes », filtrer les projets par niveau et ouvrir les démonstrations interactives.
 - Dans « Méthode », parcourir les étapes de création d’une maquette.
-- Dans « Offres », choisir une formule puis préparer un message. L’envoi reste manuel.
+- Dans « Tarifs », choisir le nombre d’options puis vérifier le récapitulatif sur douze mois avant de préparer un message. L’envoi reste manuel.
 
 Les exemples de la galerie sont des concepts de démonstration, sans affiliation aux marques représentées.
 

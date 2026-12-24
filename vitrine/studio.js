@@ -27,7 +27,7 @@
   window.addEventListener('scroll',updateNav,{passive:true});
   window.addEventListener('resize',()=>{toggle(false);updateNav()});
   const viewer=$('#viewer'), frame=$('.frame'), sample=$('iframe'), brief=$('#brief');
-  const selector=$('#choice'), idea=$('#idea'), sms=$('#sms'), feedback=$('#feedback'), manual=$('#manual');
+  const idea=$('#idea'), sms=$('#sms'), feedback=$('#feedback'), manual=$('#manual');
   let inspiration='';
   function setSize(size){
     frame.classList.toggle('narrow',size==='phone');
@@ -214,10 +214,54 @@
       if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)d.close();
     });
   });
+  const quantity=$('#quantity');
+  const creation=Number($('#base-price').dataset.price);
+  const service=$('#service-price').dataset;
+  const monthly=Number(service.fee),months=Number(service.months);
+  const money=n=>n.toLocaleString('fr-FR')+' €';
+  function estimate(){
+    const n=quantity.valueAsNumber;
+    const count=Number.isSafeInteger(n)&&n>=0&&Number.isSafeInteger(n*40+750)?n:0;
+    const range=base=>count?money(base+25*count)+' à '+money(base+40*count):money(base);
+    const label=count===1?'1 option':count+' options';
+    return {count,label,extras:range(0),initial:range(creation),year:range(creation+monthly*months)};
+  }
+  function summary(){
+    const {count,label,year}=estimate();
+    return 'Création à '+money(creation)+(count?' avec '+label+' à chiffrer':' sans option')+'. Abonnement obligatoire à '+money(monthly)+'/mois pendant '+months+' mois, puis résiliable chaque mois au même tarif. Budget sur un an de '+year+' hors TVA éventuelle, domaine et hébergement.';
+  }
+  function showEstimate(){
+    const {count,label,extras,initial,year}=estimate();
+    $('#extra-count').textContent=count?label:'Options';
+    $('#extra-price').textContent=extras;
+    $('#initial-price').textContent=initial;
+    $('#year-price').textContent=year;
+    $('#year-price').classList.toggle('range',count>0);
+    $('#clear-extras').disabled=$('#minus').disabled=!count;
+    $('#estimate-brief').textContent=summary();
+  }
+  function setCount(n){
+    quantity.value=String(Math.max(0,n));
+    showEstimate();
+  }
+  quantity.addEventListener('input',showEstimate);
+  quantity.addEventListener('blur',()=>setCount(estimate().count));
+  $('#plus').addEventListener('click',()=>setCount(estimate().count+1));
+  $('#minus').addEventListener('click',()=>setCount(estimate().count-1));
+  $('#clear-extras').addEventListener('click',()=>{
+    setCount(0);
+    quantity.focus({preventScroll:true});
+  });
+  $('#edit-options').addEventListener('click',()=>{
+    brief.close();
+    quantity.focus();
+    quantity.scrollIntoView({block:'center'});
+  });
+  window.addEventListener('pageshow',showEstimate);
+  showEstimate();
   function message(){
-    const formula=selector.value?'de la formule VOLT '+selector.value:'d’une page vitrine';
     const reference=inspiration?' La maquette « '+inspiration+' » m’intéresse.':'';
-    return 'Bonjour, j’aimerais vous parler '+formula+'.'+reference+'\n'+(idea.value.trim()?idea.value.trim()+'\n':'')+'Quand seriez-vous disponible pour en parler ?';
+    return 'Bonjour, je souhaite un devis pour mon site vitrine.'+reference+'\n'+summary()+'\n'+(idea.value.trim()?idea.value.trim()+'\n':'')+'Quand seriez-vous disponible pour en parler ?';
   }
   function updateSMS(){
     const separator=/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?';
@@ -228,10 +272,10 @@
   all('[data-contact]').forEach(btn=>btn.addEventListener('click',()=>{
     inspiration=viewer.open?$('#sample-name').textContent:(btn.dataset.inspiration||'');
     if(viewer.open)viewer.close();
-    selector.value=btn.dataset.contact||'';
+    showEstimate();
     updateSMS();brief.showModal();
   }));
-  selector.addEventListener('change',updateSMS);
+
   idea.addEventListener('input',updateSMS);
   sms.addEventListener('click',()=>feedback.textContent='Si votre appareil ne propose pas de SMS, utilisez Copier puis envoyez le texte au 07 49 07 23 09.');
   $('#copy').addEventListener('click',async()=>{

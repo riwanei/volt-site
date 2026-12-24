@@ -9,7 +9,7 @@ Création de sites vitrines pour les commerces, les artisans et les indépendant
 - **Accueil** — Le V doré s’assemble au milieu des nuages. L’animation tourne en boucle et respecte la préférence de réduction des animations.
 - **[Galerie](https://riwanei.github.io/volt-site/vitrine/#projets)** — Dix maquettes de trois niveaux de complexité, à explorer sur mobile et ordinateur.
 - **[Nacre](https://riwanei.github.io/volt-site/vitrine/?maquette=nacre#projets)** — Choisissez les soins d’un véhicule et observez le prix et la durée évoluer.
-- **Offres** — Comparez les formules Suivi, À la demande et Autonomie.
+- **[Tarifs](https://volt-studio-fr.vercel.app/#offres)** — La création du site coûte 150 €. L’abonnement est obligatoire pendant 12 mois à 50 €/mois, soit 750 € la première année avec la création, hors options. À partir du 13ᵉ mois, l’abonnement continue à 50 €/mois. Vous pouvez alors le résilier chaque mois. Chaque option coûte de 25 à 40 € en plus de la création. Le simulateur permet de chiffrer une fourchette de budget et de préparer une demande de devis.
 
 Les maquettes illustrent des possibilités de création. Elles ne constituent pas des références clients.
 
